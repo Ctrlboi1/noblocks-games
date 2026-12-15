@@ -1,0 +1,3389 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Just Ball! 7.0.0 · Build 7 — Arcade Court</title><style>
+*{box-sizing:border-box}html{background:#eeeae0;color:#20211e;font:15px Arial,Helvetica,sans-serif}body{margin:0}header,footer,.row,.rail,.heading{display:flex;align-items:center;justify-content:space-between}header{background:#20211e;color:#f9f6eb;padding:15px max(5vw,20px);border-bottom:4px solid #bfd93e}.brand{font-weight:1000;font-style:italic;letter-spacing:-1.5px;font-size:25px;display:flex;align-items:center;gap:11px}.mark{background:#c4e646;color:#20211e;padding:3px 7px;transform:skew(-9deg);font-style:normal;letter-spacing:-4px;font-size:23px}.mono,small,label,.rail,footer,.badge{font: bold 11px 'Courier New',monospace;letter-spacing:1.2px;text-transform:uppercase}.online{color:#c5e64a} main{max-width:1440px;margin:auto;padding:clamp(18px,3vw,40px) 5vw 20px}.heading{margin-bottom:12px}.heading b{font-size:13px}.stage{position:relative;border:3px solid #21221e;box-shadow:5px 5px #21221e;background:#c4e24c;overflow:hidden}.hero{position:relative;aspect-ratio:2.54;min-height:320px;isolation:isolate}.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.copy{position:absolute;left:4.6%;top:10%;bottom:9%;display:flex;align-items:flex-start;flex-direction:column;justify-content:center}.badge{background:#22231e;color:#e1f379;padding:6px 10px;letter-spacing:2px}.copy h1{font:italic 1000 clamp(75px,8.9vw,143px)/.77 Arial Black,Arial,sans-serif;letter-spacing:-.084em;margin:15px 0;color:#20211d;transform:skew(-5deg)}.copy h1 span{color:#fff9e7;-webkit-text-stroke:2px #20211d;text-shadow:4px 4px #20211d}.copy p{font-weight:bold;margin:4px 0 15px}.btn,button,select{font:inherit;cursor:pointer;color:inherit}button:focus-visible,select:focus-visible{outline:3px solid #e87326;outline-offset:2px}.primary,.secondary{background:#22231e;color:#fbf8ee;padding:12px 20px;border:2px solid #22231e;font-weight:900;text-transform:uppercase;letter-spacing:.5px}.primary:hover{background:#3e4033}.secondary{background:#f6f2e7;color:#20211d}.rail{background:#22231e;color:#e9e6da;padding:11px 16px;font-size:10px}.rail i{color:#c5e64a;font-style:normal}.section{margin:27px 0 12px;display:flex;gap:12px;align-items:center}.section:after{content:'';height:1px;background:#aaa99d;flex:1}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{appearance:none;text-align:left;background:#f7f4ea;border:2px solid #22231e;box-shadow:3px 3px #22231e;display:flex;align-items:center;gap:14px;padding:18px 14px;position:relative}.card:hover{transform:translateY(-2px)}.card .icon{display:grid;place-items:center;width:46px;height:46px;border:2px solid #22231e;background:var(--t);flex-shrink:0}.card svg{width:29px;fill:none;stroke:#20211e;stroke-width:2.5}.card strong{display:block;font:italic 900 clamp(16px,1.55vw,25px) Arial;letter-spacing:-.8px}.card small{font-size:9px;letter-spacing:.7px}.card .arrow{margin-left:auto}footer{border-top:1px solid #aaa99d;margin-top:26px;padding:14px 0;font-size:10px;color:#55564d}.overlay{position:fixed;inset:0;background:#171914b8;z-index:9;display:grid;place-items:center;padding:15px}.panel{width:min(470px,100%);background:#f4f0e5;border:3px solid #20211e;box-shadow:8px 8px #171914;padding:24px;max-height:94dvh;overflow:auto}.panel h2{font:italic 1000 40px/.95 Arial;letter-spacing:-2px;margin:16px 0}.panel label{display:block;margin:18px 0 6px}select{width:100%;padding:9px;background:#fffcf3;border:2px solid}.panel .row{gap:10px;margin-top:22px}.panel p{line-height:1.5}.track{height:18px;background:linear-gradient(90deg,#30302b 60%,#ffb04e 60% 66%,#97d82d 66% 77%,#ffb04e 77% 83%,#30302b 83%);border:2px solid}.match{width:100%;display:block;aspect-ratio:2}.touch{display:flex;justify-content:space-between;margin-top:14px}.touch button{touch-action:none;background:#f9f6ed;border:2px solid;padding:8px 13px;font-weight:bold}.hud{background:#23241f;color:white;padding:10px 16px;font-weight:bold}.hud button{background:none;border:1px solid #ccc;color:white}.hide,[hidden]{display:none!important}@media(max-width:790px){.card{gap:8px;padding:12px 8px}.card .icon{width:34px;height:34px}.card .arrow{display:none}.copy h1{font-size:76px}.hero{min-height:295px}.card small{font-size:8px}}@media(max-width:580px){.cards{grid-template-columns:1fr}.hero{min-height:330px}.copy{left:4%}.copy p{max-width:170px;font-size:13px}.hero canvas{width:143%;left:-30%}.copy h1{font-size:70px}.heading small,.version{display:none}.card .arrow{display:inline}.rail{font-size:8px}.card strong{font-size:20px}}
+.stamp{position:absolute;right:2%;bottom:3.5%;font:900 10px 'Courier New',monospace;letter-spacing:1px;border:1.5px solid #25261f;padding:4px 7px;background:#d2e968}.stamp b{font-size:12px;letter-spacing:-2px;margin-right:6px}@media(max-width:580px){.stamp{display:none}}
+#arena.full{background:#171914;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%}#arena.full .hud,#arena.full .touch{width:var(--game-width);box-sizing:border-box}#arena.full canvas{width:var(--game-width);height:auto}#arena .touch{background:#272921;margin:0;padding:6px 12px}#arena.full .touch{flex-shrink:0}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.card{padding:14px 10px;gap:9px}.card strong{font-size:clamp(15px,1.45vw,21px)}.card .icon{width:39px;height:39px}.panel input[type=text]{width:100%;padding:10px;border:2px solid;background:#fffdf6;font:inherit}.panel input[type=range]{width:100%;accent-color:#343d1c}.book{width:min(570px,100%)}.book h2{max-width:410px}.bookstrip{border-block:1px solid #aaa99d;display:flex;justify-content:space-between;padding:9px 0;color:#535548}.book table{border-collapse:collapse;width:100%;margin:15px 0;font-variant-numeric:tabular-nums}.book th,.book td{padding:9px 5px;text-align:left;border-bottom:1px solid #c4c1b4}.book th{font:bold 10px monospace;text-transform:uppercase;letter-spacing:.5px}.book td:first-child{font:bold 12px monospace;color:#575850}.book td:last-child{font-size:13px}.book td:nth-child(3){font-weight:900}.book:not(.office) tr:first-child td{background:#e1eab9}.office.book td:first-child{color:#e3eaf5}.book .own td:nth-child(2):before{content:'◆ ';color:#677e19}.panel details,.note{font-size:13px;line-height:1.45;color:#484a42}.panel details{margin-top:15px}.panel summary{cursor:pointer}.ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:8px}.ledger span{background:#e5e3d6;padding:5px;font:12px monospace}.savebox{padding:10px;border-left:4px solid #91a438;background:#e5e9d3;margin-bottom:12px}.savebox button{margin-top:6px}.recordNote{background:#c9e751;padding:10px;font-weight:bold}.smallbtn{background:transparent;border:0;text-decoration:underline;font-size:13px;cursor:pointer}@media(max-width:950px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:510px){.cards{grid-template-columns:1fr}.panel{padding:16px}.book td{padding:8px 3px}.book td:last-child{font-size:11px}}
+.posclock{white-space:pre;font:bold 11px monospace;color:#c9e753;border:1px solid #69704e;padding:4px 7px}.posclock.urgent{color:#ffad78;border-color:#ffad78}@media(max-width:580px){.hud{flex-wrap:wrap;gap:5px 8px;padding:6px}.posclock{font-size:10px}.hud #liveStatus{font-size:9px}}
+.danger{background:#fff1e6;border:2px solid #913c29;padding:9px;color:#913c29;font-weight:bold}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}button:focus-visible{outline:3px solid #e97931;outline-offset:2px}#arena .overlay{position:fixed}#seriesHud{color:#d0eb62}.seriesline{padding:12px;background:#22231e;color:#d7ee79;letter-spacing:1px;font:bold 15px monospace}@media(max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:490px){.cards{grid-template-columns:1fr}}
+.tourhero{background:#182d32;border-left:4px solid #e7b977;padding:16px 19px;margin:15px 0;color:#fff}.tourhero h3{font-size:1.45em;margin:.4em 0}.tourhero small,.ticket,.legacy{color:#f6be78;font: bold 12px monospace}.ticket{padding:8px;background:#172329}.legacy{font-size:10px}.tournav{display:flex;gap:5px;flex-wrap:wrap}.tournav button{padding:6px 9px;font-size:.78rem}.tourtable{overflow:auto}.trophy{background:linear-gradient(110deg,#423322,#18292d);border:2px solid #e7b977;text-align:center}.tourhero p{color:inherit}#panel.office{width:min(1120px,96vw);max-width:96vw;max-height:92dvh;overflow:auto;background:#0e1725;color:#edf4ff;border:1px solid #344b60;padding:clamp(12px,2vw,28px);border-radius:12px}.office h2{font:italic 900 clamp(22px,3.2vw,44px)/1 system-ui;letter-spacing:-.045em;color:#fafaff}.officeGrid{display:grid;grid-template-columns:180px minmax(0,1fr);gap:22px}.officeGrid aside{background:#132338;padding:15px}.officeLogo{font:italic 900 32px system-ui;color:white}.officeLogo span{color:#7aead6}.officeGrid .tournav{display:grid;margin-top:12px}.officeGrid .tournav button{text-align:left;background:transparent;color:#e0e7f3;border:0;border-radius:0;border-left:3px solid transparent;padding:10px}.officeGrid .tournav .primary{background:#244151;border-color:#7aead6}.officeTop,.metrics{display:flex;justify-content:space-between;gap:8px}.officeTop{color:#85dbce;font:12px monospace;border-bottom:1px solid #375061;padding:8px 0}.metrics{margin:14px 0}.metrics div{background:#192b40;padding:10px;flex:1;color:#a5b6ce;font:11px monospace}.metrics strong{display:block;color:#fff;font:bold 22px system-ui}.office .tourhero{background:linear-gradient(120deg,#193f50,#162032 72%);border-color:#78e4d1}.office p,.office summary,.office td,.office h3{color:#e3eaf5}.office details,.office tr,.office table{background:#162335}.office th,.office small{color:#90dcd2}.office summary{padding:8px}.office .ticket{color:#83e2ce}.office section{min-width:0}@media(max-width:730px){.officeGrid{grid-template-columns:1fr;gap:8px}.officeGrid aside{padding:7px}.officeLogo{display:none}.officeGrid .tournav{display:flex;margin:0}.officeGrid .tournav button{padding:5px}.metrics div{padding:6px}}html:fullscreen{overflow:auto}html:fullscreen #arena.full:not([hidden]){position:fixed;inset:0;z-index:5;background:#101924}</style><header><div class="brand"><span class="mark">///</span> JUST BALL!</div><div class="mono"><span class="online">●</span> SYSTEM ONLINE <span class="version">&nbsp; / &nbsp; V7.0.0 · B7</span></div></header><main><div class="heading"><b class="mono">▧ &nbsp; Arcade cabinet &nbsp; / &nbsp; 01</b><small id="saveState">LOCAL SAVE · LOADING</small></div><div class="stage"><div class="hero" id="hero"><canvas id="art" width="1200" height="470"></canvas><div class="stamp"><b>▌▏▉▏▌</b> JB—007</div><div class="copy"><div class="badge">★ &nbsp; RAGDOLL ARCADE</div><h1>JUST<br><span>BALL!</span></h1><p>Loose limbs. Tight timing.</p><button class="primary" onclick="setup()">▶ &nbsp; Play game</button></div></div><div id="arena" hidden><div class="hud row"><span id="score"></span><span id="liveStatus" class="mono"></span><span class="posclock" id="posHud" title="SHOT: seconds to shoot. CROSS: seconds to reach the attacking half."></span><span id="clock"></span><small id="seriesHud" hidden></small><button id="recallBtn" hidden onclick="recall()">Recall</button><button id="exitGym" hidden onclick="menu()">Exit gym</button><button onclick="pauseGame()">Ⅱ Pause · P</button></div><canvas id="court" class="match" width="1000" height="500"></canvas></div><div class="rail"><span><i>●</i> &nbsp; <span id="status">CABINET READY</span></span><span>1–2 PLAYERS &nbsp; // &nbsp; OFFLINE ARCADE</span></div></div><div id="home"><div class="section mono">Cabinet controls</div><div class="cards" id="cards"></div></div><div class="touch" id="touch" hidden><div><button data-k="KeyA">◀</button> <button data-k="KeyD">▶</button></div><div><button data-k="KeyF">Fake</button> <button data-k="KeyW">Jump</button> <button data-k="KeyS">Shoot</button></div></div><footer><span>JUST BALL! &nbsp; / &nbsp; ARCADE SERIES</span><span>VER 7.0.0 · BUILD 7</span></footer></main><div class="overlay" id="overlay" hidden><section class="panel" role="dialog" aria-modal="true" id="panel"></section></div><script>
+'use strict';
+// Game state and tuning: court coordinates and speeds are independent of display size.
+const CFG = {
+    target: 11,
+    advanceLimit: 10,
+    shotLimit: 24,
+    seconds: 300,
+    g: 1000,
+    floor: 444,
+    rim: 239
+  },
+  $ = id => document.getElementById(id),
+  ctx = $('court').getContext('2d'),
+  ink = '#22231f',
+  paper = '#fff7e4',
+  orange = '#ff843b',
+  lime = '#c6e64b',
+  blue = '#8badde',
+  clamp = (v, a, b) => Math.max(a, Math.min(b, v)),
+  rand = () => Math.random(),
+  kits = [
+    ['Rivet', orange, 1],
+    ['Relay', '#70c7db', .93],
+    ['Sprig', '#b3ce56', 1.1],
+    ['Orbit', '#b698d4', .88]
+  ];
+let kind = 'match',
+  series = null,
+  seriesGame = null,
+  normalMode = 0,
+  career = [],
+  trail = [],
+  trailTick = 0;
+const solo = () => kind === 'practice',
+  goat = () => kind === 'goat',
+  opp = () => kind==='tour' ? league.roster[tourOpp()].n : goat() ? 'AK-47' : mode ? 'P2' : 'CPU';
+let state = 'home',
+  mode = 0,
+  diff = 1,
+  timed = false,
+  kit = 0,
+  music = false,
+  sfx = true,
+  P = [],
+  B = {},
+  owner = -1,
+  last = 0,
+  scores = [0, 0],
+  clock = 0,
+  age = 0,
+  fx = [],
+  notice = '',
+  nt = 0,
+  shake = 0,
+  waves = [0, 0],
+  next = 0,
+  keys = {},
+  aiT = 0,
+  aiDir = 0,
+  aiAim = 0,
+  beat = 0,
+  seq = 0;
+// Rendering primitives; all artwork is generated from geometry.
+function path(c, pts, fill, stroke = ink, w = 3, close = true) {
+  c.beginPath();
+  pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+  if (close) c.closePath();
+  if (fill) {
+    c.fillStyle = fill;
+    c.fill()
+  }
+  if (stroke) {
+    c.lineWidth = w;
+    c.strokeStyle = stroke;
+    c.stroke()
+  }
+}
+
+function line(c, a, b, col, w) {
+  path(c, [a, b], null, col, w, false)
+}
+
+function circ(c, x, y, r, col, edge = null, w = 3) {
+  c.beginPath();
+  c.arc(x, y, r, 0, Math.PI * 2);
+  c.fillStyle = col;
+  c.fill();
+  if (edge) {
+    c.lineWidth = w;
+    c.strokeStyle = edge;
+    c.stroke()
+  }
+}
+
+function rect(c, x, y, w, h, col) {
+  c.fillStyle = col;
+  c.fillRect(x, y, w, h)
+}
+
+function txt(c, str, x, y, size, col = ink) {
+  c.font = `italic 900 ${size}px Arial`;
+  c.fillStyle = col;
+  c.fillText(str, x, y)
+}
+
+function ball(c, x, y, r, rot = 0) {
+  c.save();
+  c.translate(x, y);
+  let light = c.createRadialGradient(-r * .36, -r * .46, r * .03, 0, 0, r * 1.1);
+  light.addColorStop(0, '#ffca78');
+  light.addColorStop(.55, '#f9893c');
+  light.addColorStop(1, '#b04e25');
+  circ(c, 0, 0, r, light, ink, Math.max(1, r * .075));
+  c.beginPath();
+  c.arc(0, 0, r, 0, 7);
+  c.clip();
+  c.rotate(-.48 + .15 * Math.sin(rot * .45));
+  c.strokeStyle = '#563221';
+  c.lineWidth = Math.max(1, r * .07); // Project rotating spherical meridians; skip their occluded halves.
+  for (let k = 0; k < 4; k++) {
+    let lon = rot + k * Math.PI / 2;
+    c.beginPath();
+    let pen = false;
+    for (let n = 0; n <= 28; n++) {
+      let lat = Math.PI * (n / 28 - .5),
+        a = lon + .38 * Math.cos(lat * 2),
+        xx = Math.cos(lat) * Math.sin(a),
+        zz = Math.cos(lat) * Math.cos(a),
+        yy = Math.sin(lat);
+      if (zz * .97 - yy * .22 < 0) {
+        pen = false;
+        continue
+      }
+      let px = r * xx,
+        py = r * (yy * .97 + zz * .22);
+      if (pen) c.lineTo(px, py);
+      else c.moveTo(px, py);
+      pen = true
+    }
+    c.stroke()
+  }
+  c.beginPath();
+  c.ellipse(0, 0, r, r * .22, 0, 0, Math.PI);
+  c.stroke();
+  c.restore()
+}
+// Hinged robot drawing, shared by the cover illustration and live skeletons.
+function robot(c, j, k, f = 1, num = '01') {
+  const col = kits[k][1],
+    a = j[0],
+    b = j[1],
+    h = j[2];
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  for (let [m, n, w, v] of [
+      [0, 3, 10, col],
+      [3, 4, 8, paper],
+      [1, 7, 12, col],
+      [7, 8, 9, paper],
+      [1, 9, 12, col],
+      [9, 10, 9, paper],
+      [0, 5, 10, col],
+      [5, 6, 8, paper]
+    ]) {
+    line(c, j[m], j[n], ink, w + 4);
+    line(c, j[m], j[n], v, w);
+    circ(c, ...j[m], w * .39, ink);
+    circ(c, ...j[m], w * .15, '#bbb8a7')
+  }
+  for (let i of [8, 10]) {
+    let [x, y] = j[i];
+    path(c, [
+      [x - 7, y - 4],
+      [x + 5, y - 4],
+      [x + f * 14, y + 2],
+      [x + f * 13, y + 6],
+      [x - 7, y + 5]
+    ], paper, ink, 2);
+    line(c, [x - 5, y + 4], [x + f * 11, y + 4], ink, 2)
+  }
+  for (let i of [4, 6]) circ(c, ...j[i], 5, col, ink, 2);
+  c.save();
+  c.translate(...a);
+  c.rotate(-Math.atan2(b[0] - a[0], b[1] - a[1]));
+  let len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  path(c, [
+    [-13, -4],
+    [12, -5],
+    [15, 4],
+    [9, len],
+    [-10, len],
+    [-15, 3]
+  ], col, ink, 2.5);
+  line(c, [-9, len - 4], [8, len - 4], ink, 3);
+  // Upright two-character badge anchor; single-digit numbers share its center.
+  c.textAlign = 'center';
+  c.fillStyle = ink;
+  c.font = 'italic 900 13px Arial';
+  c.fillText(num, 0, 13, 19);
+  c.restore();
+  c.save();
+  c.translate(...h);
+  c.scale(f, 1);
+  let w = [14, 16, 11, 17][k];
+  path(c, [
+    [-w, -9],
+    [-w + 4, -15],
+    [w - 3, -14],
+    [w, -8],
+    [w, 7],
+    [w - 5, 12],
+    [-w + 3, 10]
+  ], col, ink, 2.5);
+  rect(c, -w + 4, -6, w * 2 - 4, 9, ink);
+  rect(c, 2, -4, 3, 4, paper);
+  rect(c, 9, -4, 3, 4, paper);
+  line(c, [3, 7], [9, 7], ink, 1.5);
+  if (k === 0) {
+    line(c, [-9, -13], [-12, -20], ink, 2);
+    circ(c, -12, -20, 2.5, paper, ink, 1)
+  } else if (k === 2) {
+    path(c, [
+      [-5, -14],
+      [0, -22],
+      [5, -14]
+    ], lime)
+  } else {
+    rect(c, -w - 2, -4, 4, 10, paper)
+  }
+  c.restore()
+}
+
+function cover() {
+  let c = $('art').getContext('2d');
+  rect(c, 0, 0, 1200, 470, '#c8e64e');
+  for (let y = 0; y < 470; y += 9)
+    for (let x = 0; x < 1200; x += 9) {
+      let a = Math.max(0, (x / 1200 * .38 + y / 470 * .14 - .13));
+      if (a) circ(c, x + (y % 2) * 4, y, a * 3, '#a0ba36')
+    }
+  path(c, [
+    [480, 470],
+    [1070, 0],
+    [1125, 0],
+    [570, 470]
+  ], '#d7eb79', null);
+  path(c, [
+    [715, 470],
+    [1200, 90],
+    [1200, 112],
+    [760, 470]
+  ], '#d7eb79', null);
+  for (let i = 0; i < 11; i++) line(c, [i * 160 - 350, 470], [860 + (i - 4) * 40, 385], '#9bb338', 1.5);
+  for (let y of [404, 429, 461]) line(c, [0, y], [1200, y], '#a2b73c', 1);
+  c.save();
+  c.translate(807, 213);
+  c.rotate(-.25);
+  c.scale(2.75, 2.75);
+  robot(c, [
+    [0, 0],
+    [-4, 26],
+    [2, -22],
+    [-19, 13],
+    [-36, 7],
+    [18, -13],
+    [29, -32],
+    [-24, 40],
+    [-43, 31],
+    [11, 51],
+    [-1, 65]
+  ], 0);
+  c.restore();
+  c.save();
+  c.translate(1010, 338);
+  c.rotate(.22);
+  c.scale(1.9, 1.9);
+  robot(c, [
+    [0, 0],
+    [2, 25],
+    [0, -21],
+    [-20, -8],
+    [-27, -22],
+    [19, 7],
+    [28, -2],
+    [-12, 39],
+    [-25, 48],
+    [17, 41],
+    [25, 55]
+  ], 1, -1, '02');
+  c.restore();
+  ball(c, 882, 67, 34, -.35);
+  for (let i = 0; i < 3; i++) line(c, [678 + i * 13, 251 + i * 12], [628 + i * 15, 286 + i * 11], ink, 3);
+  path(c, [
+    [1121, 36],
+    [1176, 18],
+    [1176, 114],
+    [1121, 132]
+  ], paper, ink, 5);
+  path(c, [
+    [1134, 66],
+    [1160, 57],
+    [1160, 92],
+    [1134, 101]
+  ], null, ink, 3);
+  for (let i = 0; i < 6; i++) {
+    line(c, [1058 + i * 13, 120], [1068 + i * 8, 165], paper, 4);
+    line(c, [1068 + i * 8, 165], [1083 + i * 8, 119], paper, 3)
+  }
+  path(c, [
+    [1050, 116],
+    [1124, 108],
+    [1135, 116],
+    [1061, 128]
+  ], orange, ink, 4);
+  c.save();
+  c.translate(560, 93);
+  c.rotate(-.1);
+  txt(c, '✦', 0, 0, 36);
+  c.restore();
+  txt(c, '+', 945, 151, 28);
+  txt(c, '+', 600, 366, 20)
+}
+cover();
+// Audio: short amplitude envelopes, no sample files or persistent oscillators.
+let ac;
+
+function unlock() {
+  try {
+    ac ??= new AudioContext();
+    if (ac.state === 'suspended') ac.resume().catch(() => {})
+  } catch {}
+}
+
+function tone(f, d = .09, type = 'square', v = .035, end = f, isMusic = false) {
+  if (!ac || (!isMusic && !sfx)) return;
+  let o = ac.createOscillator(),
+    g = ac.createGain(),
+    t = ac.currentTime;
+  o.type = type;
+  o.frequency.setValueAtTime(f, t);
+  o.frequency.exponentialRampToValueAtTime(end, t + d);
+  g.gain.setValueAtTime(.0001, t);
+  g.gain.exponentialRampToValueAtTime(v, t + .008);
+  g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g);
+  g.connect(ac.destination);
+  o.start();
+  o.stop(t + d + .01);
+  o.onended = () => {
+    o.disconnect();
+    g.disconnect()
+  }
+}
+// UI / menus
+const icons = ['<rect x="5" y="5" width="18" height="18" rx="2"/><path d="M9 1v4m6-4v4m6-4v4M9 23v4m6-4v4m6-4v4M1 9h4m-4 6h4m-4 6h4m18-12h4m-4 6h4m-4 6h4"/><path d="M10 10h8v8h-8z"/>', '<path d="M2 5q6-3 12 1 6-4 12-1v18q-6-2-12 1-6-3-12-1zM14 6v17"/>', '<path d="M4 7h20M4 14h20M4 21h20"/><path fill="#f7f4ea" d="M8 4h5v6H8zM17 11h5v6h-5zM9 18h5v6H9z"/>'];
+// Six cabinet controls: three ways to play, then reference and preferences.
+const trophyIcon = '<path d="M8 3h12v6q0 7-6 8-6-1-6-8zM8 6H3v3q0 4 6 5m11-8h5v3q0 4-6 5m-5 3v6m-6 2h12"/>';
+const cabinetCards = [
+  ['Match setup', 'Game modes', 'setup()', orange, icons[0]],
+  ['Practice', 'Open gym', 'startGym()', '#90cfdb', '<rect x="2" y="4" width="24" height="20" rx="2"/><path d="M14 4v20M2 9q12 5 0 10m24-10q-12 5 0 10"/><circle cx="14" cy="14" r="3"/>'],
+  ['Just Ball Tournament','82 games + playoffs','tourHub()', '#efcb83','<path d="M7 4h14v7a7 7 0 0 1-14 0zM14 18v6m-6 0h12"/>'],
+  ['The Goat', 'Best of seven', 'goatLobby()', '#ffb87f', '<path d="M2 8l7 5 5-9 5 9 7-5-3 13H5zM6 25h16"/>'],
+  ['How to play', 'Field manual', 'guide()', '#a8d4cd', icons[1]],
+  ['Settings', 'Preferences', 'settings()', '#c5b0d8', icons[2]],
+  ['Just Ball Association Records', 'Record book', 'records()', lime, trophyIcon]
+];
+$('cards').innerHTML = cabinetCards.map(([label, sub, fn, t, icon], i) => `<button class="card" onclick="${fn}" style="--t:${t}"><span class="icon"><svg viewBox="0 0 28 28">${icon}</svg></span><span><small>0${i+1} / ${sub}</small><strong>${label.toUpperCase()}</strong></span><b class="arrow">↗</b></button>`).join('');
+
+function modal(title, body) {
+  (state === 'paused' ? $('arena') : document.body).appendChild($('overlay'));
+  $('panel').classList.toggle('office',title==='JUST BALL TOURNAMENT');$('panel').classList.toggle('book', title === 'JUST BALL ASSOCIATION RECORDS');
+  unlock();
+  tone(360, .055);
+  $('panel').innerHTML = `<small>JUST BALL! &nbsp; / &nbsp; CABINET OS</small><h2>${title}</h2>${body}`;
+  $('overlay').hidden = false;
+  $('panel').querySelector('button,select')?.focus()
+}
+
+function closeM() {
+  $('overlay').hidden = true
+}
+
+function select(id, title, opts, value, change = '') {
+  return `<label for="${id}">${title}</label><select id="${id}" onchange="${change}">${opts.map((n,i)=>`<option value="${i}" ${i===value?'selected':''}>${n}</option>`).join('')}</select>`
+}
+const back = '<button class="secondary" onclick="closeM()">Back</button>';
+
+function setup() {
+  modal('MATCH SETUP', (pendingMatch ? `<div class="savebox"><small>Interrupted match · ${pendingMatch.scores.join(' : ')}</small><br><button class="secondary" onclick="start(true)">Continue match ▶</button></div>` : '') + select('mode', 'Opponent', ['Player vs CPU', 'Local two-player'], mode, "mode=+this.value;document.getElementById('level').hidden=!!mode") + `<div id="level" ${mode?'hidden':''}>` + select('diff', 'CPU difficulty', ['Easy', 'Medium', 'Hard'], diff, 'diff=+this.value') + '</div>' + select('rules', 'Match rules', [`First to ${CFG.target}`, '5-minute clock', 'Custom time'], ruleIndex, 'chooseRule(+this.value)') + `<div id="customRule" ${ruleIndex===2?'':'hidden'}><label for="duration">Match length · <output id="durationLabel">${clockText(customSecs)}</output></label><input id="duration" type="range" min="30" max="720" step="30" value="${customSecs}" oninput="chooseLength(+this.value)"><small>0:30 minimum &nbsp; / &nbsp; 12:00 maximum</small></div>` + `<div class="row"><button class="secondary" onclick="guide(true)">Controls</button><button class="primary" onclick="start()">${pendingMatch?'New match ▶':'Tip off ▶'}</button></div><button style="border:0;background:none;margin-top:12px" onclick="closeM()">← Main menu</button>`)
+}
+
+function guide(from = false) {
+  modal('FIELD MANUAL', `<p><b>Score in the opposite hoop.</b> Player 1 attacks right; Player 2 or CPU attacks left. Inside the arc earns 2; beyond it earns 3. Free throws earn 1.</p><p><b>P1</b> · A / D move · W jump · S shoot<br><b>P2</b> · ← / → move · ↑ jump · ↓ shoot</p><p>Jump toward a miss to reach overhead with both hands. Sprint and jump from behind a shooter to attempt a chase-down block on a non-perfect release. A moving foot deliberately swept into a low loose ball costs possession; incidental contact stays live. To steal, face the exposed ball hand at close range. After a crossover, gather quickly for a crossover-shoot jumper. Its momentum gives well-timed non-green releases a small extra chance. A missed reach slows you and locks another swipe for 1.65 seconds; a fresh possession is protected. Hold with possession to charge; release as the needle enters green. Jump close to the rim and release shoot high beside it to dunk.</p><div class="track"></div><p class="mono">Early = short · Green = perfect · Late = long</p><p>Five consecutive makes start takeover: faster movement, wider green, and a nearly full green zone when truly open. The third miss during takeover ends it, even if makes fall between misses. Gold is a lower-accuracy release. Hard contact can rarely earn free throws: hold and release shoot as usual. Deep shots and close defenders narrow the green window. You have 24 seconds from possession to release a shot. If you gain the ball in your own half, cross the center line within the first 10 seconds. A violation gives the opponent the ball. P or the Pause button pauses without leaving fullscreen. On a standard controller: left stick / D-pad moves, A jumps, hold/release X to shoot (tap X to reach), Start pauses/resumes. Two controllers support local versus. In Practice, R or Y recalls the ball.</p><p><b>Footwork:</b> Drive and quickly reverse direction to cross over. Near a defender, the same move becomes a protected spin. Tap F (P2: right Shift, controller: B, touch: Fake) to pump fake from the floor, or press it while holding shoot to cancel the gather; a defender who bites needs time to recover. Releasing an uncanceled shot still shoots. Against the CPU, sell one cut, then cut back hard while the defender is still chasing: a rare ankle breaker can leave them down for three seconds.</p><p><b>In the paint:</b> Plant your feet between the driver and the basket to draw a charge. On a miss, hold your ground to box out, jump and tap shoot to reach for the board. Catch your own miss in the air at the rim for a putback.</p><button class="primary" onclick="${from?'setup()':'closeM()'}">← Back</button>`)
+}
+
+// Monotonic wall time, independent of simulation speed, clock rules and FPS.
+let playedMs=0,playSince=null;
+function totalPlayed(){return playedMs+(playSince===null?0:performance.now()-playSince)}
+function stopPlayTimer(){playedMs=totalPlayed();playSince=null}
+function playedLabel(){let sec=Math.floor(totalPlayed()/1000),hours=Math.floor(sec/3600);return `<div class="savebox"><b>${hours} Hours Played</b><br><small>${hours}h ${Math.floor(sec/60)%60}m ${sec%60}s · Active gameplay across all modes</small></div>`}
+function settings() {
+  modal('SETTINGS', `${playedLabel()}<label for="callName">Player name</label><input id="callName" type="text" maxlength="24" autocomplete="off" placeholder="JustBall" oninput="updateName(0,this.value)"><label for="guestName">Local opponent name</label><input id="guestName" type="text" maxlength="24" autocomplete="off" placeholder="Guest" oninput="updateName(1,this.value)">` + select('sound', 'Sound effects', ['Off', 'On'], +sfx, 'sfx=!!+this.value;tone(480)') + select('music', 'Arcade music', ['Off', 'On'], +music, 'music=!!+this.value') + `<label for="jerseyNumber">Jersey number</label><select id="jerseyNumber" onchange="jersey=this.value;autosaveSoon()">${jerseyChoices.map(n=>`<option value="${n}" ${n===jersey?'selected':''}>${n}</option>`).join('')}</select>` + select('kit', 'Player one chassis', kits.map(k => k[0]), kit, 'kit=+this.value') + '<div class="row">' + back + '</div>');
+  $('panel').insertAdjacentHTML('beforeend', '<hr><button class="danger" onclick="confirmWipe()">Reset all data</button>');
+  $('callName').value = names[0];
+  $('guestName').value = names[1];
+}
+
+function pauseGame() {
+  if (state !== 'play') return;
+  stopPlayTimer();state = 'paused';
+  autosaveSoon();
+  keys = {};
+  P.forEach(p => {
+    p.charge = -1;
+    p.chargeStamp = null
+  });
+  modal('TIME OUT', `<p>${solo()?'Practice paused.':'The match clock is paused.'}</p>${solo()?'':ledgerHTML()}${touring()?'<button class="secondary" onclick="tourFromPause()">Save &amp; view standings</button>':''}<div class="row"><button class="secondary" onclick="menu()">Main menu</button><button class="primary" onclick="resume()">Resume ▶</button></div>`)
+}
+
+function resume() {
+  closeM();
+  state = 'play';playSince??=performance.now();
+  if (!fsElement()) full(true)
+}
+
+function menu() {
+  fitCourt();
+  closeM();
+  if (state === 'paused' && !solo()) {
+    if(touring())tourGame=structuredCopy(checkpoint());else if (goat()) seriesGame = structuredCopy(checkpoint());
+    else pendingMatch = structuredCopy(checkpoint())
+  }
+  if(touring()&&outside){({diff,customSecs,ruleIndex}=outside);outside=null}
+  if (kind !== 'match') mode = normalMode;
+  kind = 'match';
+  document.body.appendChild($('overlay'));
+  stopPlayTimer();state = 'home';
+  autosaveSoon();
+  $('hero').hidden = $('home').hidden = false;
+  $('arena').hidden = $('touch').hidden = true;
+  $('status').textContent = 'CABINET READY'
+}
+
+function finish() {
+  if (state === 'end' || solo()) return;
+  stopPlayTimer();state = 'end';
+  if(touring()){tourFinal(+(scores[1]>scores[0]));return}
+  if (!goat()) pendingMatch = null;
+  else seriesGame = null;
+  autosaveSoon();
+  fitCourt();
+  tone(165, .6, 'sawtooth', .06, 70);
+  let i = +(scores[1] > scores[0]);
+  if (!goat() || series.champ === null) careerFinish(i);
+  if (goat()) {
+    seriesEnd(i);
+    return
+  }
+  modal((i && !mode ? 'CPU' : `PLAYER ${i+1}`) + ' WINS!', `<p class="mono">FINAL SCORE</p><h2>${scores.join(' : ')}</h2>${recordBannerHTML()}${ledgerHTML()}<div class="row"><button class="secondary" onclick="menu()">Main menu</button><button class="primary" onclick="start()">Rematch ▶</button></div>`)
+}
+// Physics engine: a controlled hip anchor supports a Verlet particle skeleton.
+// Pose springs supply active muscle forces. Iterative distance constraints keep
+// segment lengths bounded even when feet, gloves or head hit obstacles.
+const bones = [
+    [0, 1, 23],
+    [0, 2, 20],
+    [0, 3, 15],
+    [3, 4, 16],
+    [0, 5, 15],
+    [5, 6, 17],
+    [1, 7, 20],
+    [7, 8, 21],
+    [1, 9, 20],
+    [9, 10, 21]
+  ],
+  hoops = [96, 904];
+
+function player(i) {
+  let x = i ? 655 : 345,
+    y = CFG.floor - 40,
+    k = i ? (kit + 1) % 4 : kit;
+  return {
+    i,
+    k,
+    x,
+    y,
+    vx: 0,
+    vy: 0,
+    f: i ? -1 : 1,
+    step: 0,
+    flop: 0,
+    land: 0,
+    crouch: 0,
+    charge: -1,
+    cool: 0,
+    pose: 0,
+    msg: '',
+    mt: 0,
+    pts: Array.from({
+      length: 11
+    }, () => ({
+      x,
+      y,
+      px: x,
+      py: y
+    }))
+  }
+}
+
+function start(restore = false, activity = 'match') {
+  if (kind === 'match') normalMode = mode;
+  kind = activity;
+  if (kind !== 'match') mode = 0;
+  const snapshot = restore ? (touring()?tourGame:goat() ? seriesGame : pendingMatch) : null;
+  if (!snapshot) {
+    timed = ruleIndex !== 0;
+    CFG.seconds = ruleIndex === 2 ? customSecs : 300;
+  }
+  if(touring()){diff=2;ruleIndex=2;customSecs=CFG.seconds=360;timed=true}else if (kind !== 'match') timed = false;
+  newLedger();
+  trail = [];
+  trailTick = 0;
+  resetSystems();
+  unlock();
+  closeM();
+  state = 'play';playSince??=performance.now();
+  $('hero').hidden = $('home').hidden = true;
+  $('arena').hidden = $('touch').hidden = false;
+  P = solo() ? [player(0)] : [player(0), player(1)];
+  if(!mode&&P[1])P[1].number=String(Math.floor(rand()*100)).padStart(2,'0');
+  if(touring()){P[1].k=tourOpp()%kits.length;matchNames=[league.roster[0].n,opp()]}
+  if (goat()) {
+    P[1].k = 3;
+    matchNames[1] = 'AK-47'
+  }
+  scores = [0, 0];
+  clock = CFG.seconds;
+  age = 0;
+  keys = {};
+  fx = [];
+  waves = [0, 0];
+  aiT = beat = next = shake = aiDir = aiAim = 0;
+  B = {
+    x: 500,
+    y: 200,
+    vx: 0,
+    vy: 0,
+    r: 9,
+    spin: 0,
+    angle: 0,
+    ghost: 0
+  };
+  inbound(solo() ? 0 : rand() < .5 ? 0 : 1, solo() ? 'OPEN GYM' : goat() ? seriesTitle() : 'TIP OFF');
+  if (goat()) nt = 2.5;
+  if(snapshot){restoreMatch(snapshot);if(touring()){clock=Math.min(360,clock*360/(CFG.seconds||360));CFG.seconds=customSecs=360}}
+  if (kind === 'match') pendingMatch = null;
+  autosaveSoon();
+  hud();
+  full(true)
+}
+
+function inbound(i, msg) {
+  bodyTouch=false;B.boardShooter=null;B.carom=false;reboundLive=false;
+  looseFrom=-1;
+  owner=last=i;
+  B.ghost = 0;
+  P.forEach((p, j) => {
+    p.x = j ? 650 : 350;
+    p.y = CFG.floor - 40;
+    p.vx = p.vy = 0;
+    p.charge = -1;
+    p.move=motionState();p.hitAge=-10;p.hitPower=0; p.pose = p.crouch = 0;
+    p.spill=null;p.flop = 0;
+    p.cool = .5;
+    p.smooth = null;
+    p.chargeStamp = null;
+    p.skid = 0;
+    p.lay = null;
+    p.layPrep = null;
+    p.reach = 0;
+    p.dunk = null;
+    p.recoil = 0;
+    p.contact = 0;
+    p.mark = null;
+    p.pts.forEach(n => {
+      n.x = n.px = p.x;
+      n.y = n.py = p.y
+    });
+    for (let z = 0; z < 25; z++) rig(p, 1 / 120)
+  });
+  newPossession(i);
+  notice = msg;
+  nt = 1.1;
+  next = 0;
+  hold()
+}
+
+function hold() {
+  let n=P[owner].pts[6];if(P[owner].dunk?.sig==='left360'){let hand=P[owner].pts[4],pass=ease(P[owner].dunk.phase/.22);n={x:n.x+(hand.x-n.x)*pass,y:n.y+(hand.y-n.y)*pass}};
+  B.x = n.x;
+  let p=P[owner],m=motion(p),u=jukePhase(m);
+  B.y=n.y-7;
+  if(m.idleMix>0&&!p.dunk&&!p.lay){let arc=(1-Math.abs(2*((age*1.35+p.i*.31)%1)-1))**2;B.y+=(CFG.floor-B.r-B.y)*arc*m.idleMix;}
+  if(u>0&&u<1&&p.charge<0&&!p.lay&&!p.dunk){let w=Math.sin(Math.PI*u);if(m.spin){B.x-=p.f*14*w;B.y+=3*w}else{
+    // Outside hand pushes down; the opposite hand receives after floor contact.
+    let side=ease((u-.28)/.38)*(1-ease((u-.72)/.28)),hand=p.pts[4];B.x+=(hand.x-B.x)*side;B.y+=(hand.y-7-B.y)*side;
+    let t=clamp((u-.16)/.57,0,1),bounce=(t<.54?t/.54:(1-t)/.46)**1.55;B.y+=(CFG.floor-B.r-B.y)*bounce}}
+
+  B.vx = B.vy = 0
+}
+
+function jump(i) {
+  let p = P[i];
+  if (!ft && motion(p).lag<=age && !p.lay && !p.dunk && p.y >= CFG.floor - 40 - .5 && !p.flop && !p.crouch) p.crouch = .065
+}
+
+function rig(p, h) {
+  let {
+    x,
+    y,
+    f
+  } = p, z = kits[p.k][2], air = y < CFG.floor - 42, s = Math.sin(p.step) * Math.min(1, Math.abs(p.vx) / 140), wind = p.charge >= 0 || p.pose > 0, lean = p.vx * .023, drop = p.crouch ? 7 : p.land * 19;
+  let local = [
+    [lean, -23 + drop],
+    [0, drop],
+    [lean + f, -43 + drop],
+    [-f * 12, -11 - s * 7 + drop],
+    [-f * (wind ? 6 : 19), -4 - s * 14 + drop],
+    [f * 12, wind ? -28 : -12 + drop],
+    [f * (wind ? 10 : 23), wind ? -47 : -17 + drop],
+    [s * 12 - 6, air ? 8 : 19],
+    [s * 21 - 6, air ? 22 : 39 - Math.max(0, s) * 9],
+    [-s * 12 + 6, air ? 12 : 19],
+    [-s * 21 + 6, air ? 28 : 39 + Math.min(0, s) * 9]
+  ];
+  poseTargets(p, local, h, air);
+  specialPose(p, local, air);
+  shootingForm(p,local,air);livePose(p,local,air,h);signaturePose(p,local);
+  let blend = 1 - Math.exp(-h * 26);
+  if (!p.smooth) p.smooth = local.map(a => a.slice());
+  for (let i = 0; i < 11; i++)
+    for (let j = 0; j < 2; j++) p.smooth[i][j] += (local[i][j] - p.smooth[i][j]) * blend;
+  local = p.smooth;
+  let pts=p.pts,fall=p.spill;
+  if(fall){if(fall.ground==null&&age-(fall.at??age)>.52&&pts[0].y>CFG.floor-20&&pts[1].y>CFG.floor-20)fall.ground=age;
+    fall.rise=fall.ground==null?0:ease((age-fall.ground-3)/.82);
+    if(fall.rise===1){p.spill=null;p.flop=0;fall=null}}
+  pts.forEach((n, i) => {
+    let dx = (n.x - n.px) * .87,
+      dy = (n.y - n.py) * .87;
+    n.px = n.x;
+    n.py = n.y;
+    let lx = local[i][0] * z,
+      ly = local[i][1] * z;
+
+    let spring=i===1?3900:p.flop?650:2300;
+    if(fall){fall.at??=age;fall.base??=x;let t=fall.rise,u=clamp((age-fall.at)/.57,0,1),pitch=ease(u),brace=Math.sin(Math.PI*u),side=fall.side,z0=kits[p.k][2];
+      // Toe catches, pelvis travels forward, hands reach to break the fall.
+      // Chest follows hands to the floor. A small impact bounce decays into breathing.
+      let rest=[[21,33],[0,34],[39,29],[29,29],[45,35],[31,21],[46,28],[-15,30],[-32,35],[-12,26],[-29,28]][i],landing=age-fall.at-.57,bump=landing>0?4*Math.exp(-landing*11)*Math.sin(landing*24):0;
+      if(fall.v===3){rest=[[17,32],[0,30],[35,28],[8,23],[0,35],[24,20],[33,12],[-12,19],[-28,30],[-19,27],[-36,35]][i]}
+      let fx=fall.base+side*(19*pitch+rest[0]*pitch*z0)+lx*(1-pitch),fy=y+ly*(1-pitch)+rest[1]*pitch-bump;
+      let variant=fall.v||0;if(variant===1){fx+=side*brace*(i<7?12:-9);if(i===8)fy-=brace*17}if(variant===2){fx+=side*Math.sin(2*Math.PI*u)*brace*(i<7?20:-13);if(i===4||i===8)fy-=brace*21}if(variant===3){let hitch=Math.sin(u*Math.PI*3)*brace;fx+=side*(i<7?16:-10)*hitch;if(i===10||i===9)fy-=30*brace;if(i===4||i===6)fy-=26*brace}if(variant===4){fx+=(clamp(P[0].x-fall.base,-56,56)-side*19)*pitch;if(i<7)fx+=side*brace*14}
+      if(!variant){
+        // Toe stays planted while the hips overtake it; the far leg kicks up,
+        // palms catch the weight, then elbows buckle and the chest settles.
+        let time=age-fall.at,tilt=ease((time-.035)/.48)*1.40,travel=ease(time/.53)*21,down=ease((time-.19)/.39),catchArm=Math.sin(Math.PI*ease((time-.12)/.39)),restMix=ease((time-.43)/.25);
+        let X=[3,0,4,-9,-16,11,18,-8,-13,9,14][i],Y=[-22,0,-41,-13,-4,-13,-5,17,38,16,37][i],xx=travel+X*Math.cos(tilt)-Y*Math.sin(tilt),yy=Y*Math.cos(tilt)+X*Math.sin(tilt)+31*down;
+        if(i===8){xx+=(-13-xx)*(1-ease((time-.16)/.24));yy+=(37-yy)*(1-ease((time-.16)/.24))}if(i===10||i===9)yy-=(i===10?24:13)*brace;if(i===4||i===6){xx+=24*catchArm;yy+=25*catchArm}
+        fx=fall.base+side*(xx*(1-restMix)+(19+rest[0]*z0)*restMix);fy=y+yy*(1-restMix)+rest[1]*restMix-bump;
+      }
+      if(i===4||i===6){fx+=side*brace*(variant?25:0);fy+=brace*9}if(i===10)fy-=brace*18;if(i===0&&fall.ground!=null)fy+=.8*Math.sin(age*3);
+      lx=(fx-x)*(1-t)+lx*t;ly=(fy-y)*(1-t)+ly*t;ly+=Math.sin(Math.PI*t)*(i<7?17:-6);spring=850+1450*t;dx*=.96;dy*=.96}
+    n.x += dx + (x + lx - n.x) * spring * h * h;
+    n.y += dy + ((y + ly - n.y) * spring + CFG.g) * h * h
+  });
+  for (let it = 0; it < 4; it++) {
+    for (let [a, b, len] of bones) {
+      let u = pts[a],
+        v = pts[b],
+        dx = v.x - u.x,
+        dy = v.y - u.y,
+        d = Math.hypot(dx, dy) || .001,
+        t = (d - len * z) / d * .48;
+      u.x += dx * t;
+      u.y += dy * t;
+      v.x -= dx * t;
+      v.y -= dy * t
+    }
+    for (let n of pts) {
+      n.y = Math.min(CFG.floor - (fall&&n===pts[2]?10:4), n.y);if(fall)n.x=clamp(n.x,5,995);
+      for (let hx of hoops) {
+        let bx = hx + (hx < 500 ? -30 : 30);
+        if (Math.abs(n.x - bx) < 7 && n.y > CFG.rim - 58 && n.y < CFG.rim + 3) n.x = bx + (n.x < bx ? -7 : 7);
+        for (let rx of [hx - 22, hx + 22]) {
+          let dx = n.x - rx,
+            dy = n.y - CFG.rim,
+            d = Math.hypot(dx, dy);
+          if (d && d < 7) {
+            n.x += dx * (7 / d - 1);
+            n.y += dy * (7 / d - 1)
+          }
+        }
+      }
+    }
+  }
+}
+// Shot meter: the ideal release shifts with range and pressure. A ballistic
+// solution aims at the rim on descent; release error offsets the landing point.
+const ARC = 220,
+  GOLD = .009;
+
+function windowFor(i) {
+  if (ft) return {
+    c: P[i].hot ? .5 : .69,
+    w: P[i].hot ? .455 : .028,
+    contest: 0
+  };
+  let p = P[i],
+    o = P[1 - i] || {
+      x: -4096,
+      y: p.y
+    },
+    f = i ? -1 : 1,
+    dx = (o.x - p.x) * f,
+    d = Math.abs(dx),
+    front = clamp((dx + 28) / 50, .12, 1),
+    lift = clamp((CFG.floor - 40 - o.y) / 95, 0, 1),
+    height = clamp(1 - Math.max(0, o.y - p.y - 18) / 105, .12, 1);
+  let contest = clamp((1 - d / 118) * front * height * (.67 + .48 * lift) * (o.flop ? .18 : 1), 0, 1);
+  if(o.move?.lag>age)contest*=.32;
+  let distance = Math.abs(p.x - hoops[1 - i]),
+    range = clamp(distance / 530, 0, 1);
+  if(p.hot&&touring()&&i===1&&contest<.035&&d>145)return {c:.68,w:.040,contest};
+  if (p.hot && contest < .035 && d > 145) return {
+    c: .5,
+    w: .455,
+    contest
+  };
+  return {
+    c: .64 + .10 * range + .048 * contest,
+    w: ((distance > ARC ? .018 : .030) - .010 * range) * (1 - .57 * contest) * (p.hot ? 1.32 : 1) + (!p.hot && d>145 && contest<.035 ? .002 : 0),
+    contest
+  }
+}
+
+function action(i) {
+  let p = P[i];
+  if (p.flop || next || p.dunk || p.lay || (owner >= 0 && P[owner].dunk) || ft && (ft.i !== i || shot)) return;
+  if (owner === i) {
+    if(motion(p).fakeEnd>age)return;
+    if (p.charge < 0) {
+      let mv=motion(p);mv.combo=!ft&&!mv.spin&&age>=mv.jukeAt&&age-mv.jukeAt<mv.jukeDur+.25&&age-mv.jukeAt<1;
+      if(mv.combo){p.msg='CROSSOVER-SHOOT';p.mt=.7;mv.comboLift=true}
+      p.charge = 0;p.cueId=(p.cueId||0)+1;p.hitAge=-10;p.hitPower=0;
+      const hx = hoops[1 - i];
+      p.layPrep = !ft && Math.abs(hx - p.x) < 113 && p.vx * Math.sign(hx - p.x) > 36 && p.y > CFG.rim + 18 ? Math.floor(rand() * 3) : null;
+    }
+    return
+  }
+  if (p.reach>0||owner>=0&&p.cool>0)return;
+  if (owner >= 0) {
+    trySwipe(i);
+    return
+  }
+  // Queue reach intent; both hands are evaluated together in the physics tick.
+  if(owner<0)motion(p).grab=age+.22;
+}
+
+function release(i) {
+  let p = P[i];
+  if (owner !== i || p.charge < 0 || next || p.dunk || p.lay) return;
+  let win = windowFor(i),
+    {
+      c,
+      w,
+      contest
+    } = win,
+    at = clamp(p.charge / .84, 0, 1),
+    err = at - c,
+    perfect = Math.abs(err) <= w,
+    near = Math.abs(err) <= w + GOLD,
+    dir = i ? -1 : 1,
+    hx = hoops[1 - i];
+  let dunk = !ft && Math.abs(B.x - hx) < 36 && B.y < CFG.rim - 5 && p.y < CFG.floor - 80;
+  shot = {
+    i,perfect,
+    x: p.x,
+    value: ft ? 1 : Math.abs(p.x - hx) > ARC ? 3 : 2,
+    foul:false,
+    poster:false, releaseTime:age, contactPower:p.hitAge!=null&&age-p.hitAge<.16?(p.hitPower||0):0, whistleDone:false
+  };
+  B.boardShooter=i;B.carom=false;
+  if(ft||solo()||Math.abs(p.x-P[1-i].x)>95)settleWhistle(shot);
+  else if(shot.contactPower>.65)settleWhistle(shot);
+  reboundLive = !ft;
+  looseFrom = -1;
+  if (shot.foul) foulReady = age + 22;
+  p.mark = {
+    ...win,
+    at,
+    perfect,
+    time: age
+  };
+  p.pressure = contest;
+  p.recoil = !ft && contest > .57 && rand() < contest * .34 ? contest : 0;
+  if (p.recoil && p.y >= CFG.floor - 41) {
+    p.vy = -120 * p.recoil;
+    p.y -= 1;
+    p.vx -= dir * 62 * p.recoil
+  }
+  p.pose = .32 - .09 * contest;p.follow=p.pose;
+  p.charge = -1;
+  p.cool = .36;
+  p.msg = dunk ? 'DUNK!' : perfect ? 'PERFECT!' : near ? 'GOOD' : err < 0 ? 'SHORT' : 'LONG';
+  p.mt = .73;
+  p.green = perfect || dunk;
+  if (dunk) {
+    beginDunk(p, hx);
+    return
+  }
+  let offset = perfect ? (rand() - .5) * 2 : Math.sign(err) * (near ? 13 + rand() * 46 : 90 + Math.pow(Math.abs(err), .75) * 280);
+  // A small soft-rim chance on plausible misses; never rescue a heave or relabel it green.
+  let margin=Math.abs(err)-w;if(!ft&&!perfect&&margin<.105&&rand()<(1-margin/.105)*(.105+(motion(p).combo?.047:0))*(1-.65*contest)){offset=(rand()-.5)*15;p.msg=motion(p).combo?'CROSSOVER-SHOOT':'SOFT TOUCH'}
+  if (!ft && Math.abs(hx - p.x) < 103 && B.y > CFG.rim - 5 && (p.layPrep != null || p.vx * Math.sign(hx - p.x) > 32)) {
+    p.lay = {
+      u: 0,
+      style: p.layPrep ?? Math.floor(rand() * 3),
+      offset,
+      sent: false
+    };
+    p.layPrep = null;
+    if (p.y > CFG.floor - 48) p.vy = -310;
+    p.pose = .42;
+    if (perfect) tone(680, .15, 'sine', .1, 1250);
+    return
+  }
+  launchBall(i, offset);
+  if (perfect) tone(680, .15, 'sine', .12, 1250);
+  else tone(near ? 420 : 190, .11, 'triangle', .08, 150)
+}
+
+function launchBall(i, offset, lay = false) {
+  let hx = hoops[1 - i],
+    dir = i ? -1 : 1; // Cap flight time on high, deep jump shots so the apex stays in view.
+  let vmax = Math.sqrt(2 * CFG.g * Math.max(1, B.y - 17));
+  let cap = (vmax + Math.sqrt(Math.max(0, vmax * vmax + 2 * CFG.g * (CFG.rim - B.y)))) / CFG.g;
+  let t = Math.min(cap, lay ? .50 : (.86 + Math.abs(hx - B.x) * .00068));
+  B.vx = (hx + dir * offset - B.x) / t;
+  B.vy = (CFG.rim - B.y) / t - .5 * CFG.g * (t + 1 / 120);
+  B.spin = dir * (4 + Math.abs(B.vx) * .009);
+  B.ghost = .2;
+  owner = -1;
+  last = i;
+
+}
+// CPU offense: choose a route once, then re-read space at reaction intervals.
+// A stable target avoids the twitching produced by rerolling a shot every frame.
+const between = (lo, hi) => lo + (hi - lo) * rand();
+
+function weighted(options) {
+  let weight = rand() * options.reduce((sum, item) => sum + item[1], 0);
+  for (let [value, w] of options)
+    if ((weight -= w) < 0) return value;
+  return options.at(-1)[0]
+}
+let route = null,
+  recentPlans = [];
+
+function makeRoute(kind, x, open = false) {
+  return {
+    kind,
+    x: clamp(x, 35, 951),
+    open,
+    wait: between(.12, .42),
+    since: age,
+    arrived: null,
+    blocked: 0,
+    readOpen: false,
+    openSince: null,
+    reads: 0,
+    launch: false
+  }
+}
+
+function planAttack(p, o) {
+  const hx = hoops[0],
+    d = Math.abs(p.x - hx),
+    ahead = o.x < p.x,
+    needThree = timed && clock < 16 && scores[0] - scores[1] >= 3;
+  let options = [
+    ['drive', 22],
+    ['pull', 28],
+    ['three', needThree ? 51 : 19],
+    ['dunk', ahead ? 10 : 23],
+    ['reset', 13]
+  ];
+  for (let row of options) {
+    if (row[0] === recentPlans.at(-1)) row[1] *= .40;
+    if (row[0] === recentPlans.at(-2)) row[1] *= .76;
+    if (diff === 2 && ahead && o.x < hx + 85 && row[0] === 'dunk') row[1] *= .5
+  }
+  let prof=profile();if(prof>=1&&prof<=5){let prefs=[[1.3,1.35,1,1,.7],[1.2,.85,1.7,1,.7],[.95,1.4,1.25,.8,1.2],[4,.3,.1,.4,.1],[.9,1.7,.8,.9,.8]][prof-1];options.forEach((row,i)=>row[1]*=prefs[i])}
+  let kind = weighted(options);
+  recentPlans = [...recentPlans.slice(-1), kind];
+  let spot = {
+    drive: between(50, 103),
+    pull: between(114, 204),
+    three: between(ARC + 13, ARC + 76),
+    dunk: between(10, 21),
+    reset: clamp(d + between(32, 85), 135, ARC + 60)
+  } [kind];
+  return makeRoute(kind, hx + spot)
+}
+
+function fullyOpen(p, o) {
+  const gap = Math.abs(p.x - o.x),
+    lostBehind = o.x > p.x + 100 && o.vx >= p.vx - 65;
+  // Even contest=0 by itself isn't sufficient: demand space or a beaten defender.
+  return windowFor(1).contest < .045 && (gap > 158 || lostBehind || o.flop > .22 && gap > 82)
+}
+
+function openLook(p, o, budget) {
+  const hx = hoops[0],
+    d = Math.abs(p.x - hx),
+    arcX = hx + ARC + between(13, 28),
+    travel = Math.abs(p.x - arcX) / (255 * [.83, 1.02, 1.14][diff]);
+  if (d <= 66 && budget > .93) return makeRoute('dunk', hx + 14, true);
+  // Don't back out of a clean two if time or a defender on the route denies the arc.
+  const arcClear = Math.abs(o.x - arcX) > 102 && (o.x - p.x) * (o.x - arcX) > 0;
+  const goodTwo = d >= 93 && d <= 180,
+    stay = goodTwo && rand() < [.69, .60, .54][diff];
+  if (d <= ARC && (stay || budget < travel + 1.1 || !arcClear)) return makeRoute('pull', p.x, true);
+  if (d <= ARC + 75 && d > ARC) return makeRoute('three', p.x, true);
+  // A clean lane can be better than an open three. Keep the sampled cut if the
+  // defender is trailing, the clock allows the trip, and a three isn't needed.
+  const pathClear = o.x > p.x + 100 || (o.x < hoops[0] - 52 && route?.kind !== 'dunk');
+  if (d > ARC + 75 && pathClear && route && ['dunk', 'drive', 'pull'].includes(route.kind) &&
+    budget > Math.abs(p.x - route.x) / 203 + 1.55 && !(timed && clock < 12 && scores[0] - scores[1] >= 3))
+    return makeRoute(route.kind, route.x, true);
+  // Don't label a deep heave a two. Move to the line if there's still time.
+  return makeRoute('three', arcX, true)
+}
+
+function startWindup(p, kind) {
+  if(p.flop||p.dunk||p.lay||p.charge>=0||motion(p).fakeEnd>age)return;
+  let o=P[0];route.fakeLook=kind!=='dunk'&&Math.abs(o.x-p.x)<101&&motion(p).nextFake<age&&rand()<(goat()?.44:[.14,.25,.36][diff]);
+  if (kind === 'dunk' && p.y < CFG.floor - 41) return;
+  if(!route.fakeLook&&(kind==='dunk'||rand()<[.48,.68,.84][diff]))jump(1);
+  action(1);
+  if (p.charge < 0) return;
+  route.launch = true;
+  route.x = p.x;
+  const w = windowFor(1);
+  aiAim = clamp(w.c + (rand() - .5) * [.29,.19,.13][diff]*(profile()>0&&profile()<6?[.83,.79,.80,.85,.94][profile()-1]:1), .2, .96)
+}
+
+function offense(p, o, interval) {
+  const fresh = !route;
+  if (fresh) route = planAttack(p, o);
+  if (p.dunk || p.lay || p.charge >= 0) return p.x;
+  let budget = Math.min(posClock.shot, timed && clock > 0 ? clock : Infinity),
+    d = Math.abs(p.x - hoops[0]),
+    open = fullyOpen(p, o),
+    front = p.x <= 500;
+  if (open && front) {
+    if (route.openSince === null) route.openSince = age
+  } else route.openSince = null;
+  if (open && front && ((d <= 66 && route.kind !== 'dunk' && budget > .93) || !route.readOpen && (fresh || d <= 66 || age - route.openSince >= [.29, .20, .13][diff]))) {
+    route = openLook(p, o, budget);
+    route.readOpen = true
+  } else if (route.open && !open && age - route.since > .3) {
+    route = planAttack(p, o);
+    route.readOpen = true
+  }
+  // Defenders can take away the first look. Try a step-back or jump the lane.
+  let blocked = (route.x - p.x) * (o.x - p.x) > 0 && Math.abs(p.x - o.x) < 53;
+  route.blocked = blocked ? route.blocked + interval : 0;
+  if (route.blocked > .36 && p.charge < 0) {
+    if (rand() < [.38, .54, .68][diff] && d > 73) {
+      jump(1);
+      route.blocked = 0
+    } else {
+      route = makeRoute('pull', p.x + between(38, 76));
+      route.readOpen = true
+    }
+  }
+  if (!posClock.front && posClock.back < 2.5 && p.x > 500) {
+    route.x = Math.min(route.x, 463);
+    if (blocked) jump(1)
+  }
+  if (Math.abs(p.x - route.x) < (route.kind === 'dunk' ? 10 : 16)) {
+    if (route.arrived === null) route.arrived = age;
+    if (route.kind === 'reset' && age - route.arrived > .38) {
+      route = planAttack(p, o);
+      if (route.kind === 'reset') route = makeRoute('pull', p.x - 34)
+    } else if (route.kind !== 'reset' && age - route.arrived >= (route.kind === 'dunk' ? .03 : route.wait)) {
+      if (windowFor(1).contest > .5 && !route.reads && rand() < [.18, .35, .56][diff] && budget > 2.1) {
+        route = makeRoute('pull', p.x + between(39, 82));
+        route.reads = 1;
+        route.readOpen = true
+      } else startWindup(p, route.kind)
+    }
+  } else route.arrived = null;
+  if (budget < 1.35 && p.charge < 0) startWindup(p, 'pull');
+  return route.x
+}
+// Defense retains the existing reaction, steal and contest rules. Only offense
+// changes its movement target; both jumpers and dunks use the shared release().
+function ai(h) {
+  let p = P[1],
+    o = P[0],
+    interval = [.24,.13,.065][diff]*(profile()>0&&profile()<6?[.79,.66,.80,.63,.91][profile()-1]:1);
+  aiT -= h;
+  if (aiT <= 0) {
+    aiT = interval;
+    let dest;
+    if (owner === 1) {
+      dest=attackRead(p,o,interval);
+      aiDir = clamp((dest - p.x - p.vx * .065) / [33, 27, 23][diff], -1, 1)
+    } else {
+      if (owner === 0) {
+        let wind = o.charge >= 0,
+          lead = Math.max(0, o.vx) * [.06, .14, .19][diff];
+        dest = o.x + (wind ? [49, 31, 22][diff] : [55, 39, 30][diff]) + lead * (wind ? .15 : 1);
+        let d = Math.abs(o.x - p.x);
+        if (d < 52 && p.cool <= 0 && swipeQuality(1) > .20 && rand() < .34) action(1);
+        dest=defenseRead(p,o,dest);if(touring()&&wind)dest+=15;
+        if(touring()){
+          // One decision per gather, rather than rerolling every AI tick until a jump is certain.
+          let m=motion(p);if(wind&&m.coverCue!==o.cueId){m.coverCue=o.cueId;m.coverAt=.20+rand()*.17;m.coverJump=rand()<(profile()===4?.34:.44)}
+          if(wind&&m.coverJump&&d<62&&o.charge>m.coverAt&&grounded(p)){m.coverJump=false;jump(1)}
+        }else if(d<106&&wind&&o.charge>readGather(p,o)&&rand()<[.42,.72,.9][diff])jump(1)
+      } else {
+        dest = boardDestination(p,o);
+        if (Math.abs(B.x - p.x) < 76) action(1);
+        if(B.y<p.y-45&&Math.abs(dest-p.x)<76&&(!reboundLive||B.vy>25||B.carom))jump(1)
+      }
+      aiDir = Math.abs(dest - p.x) < 6 ? 0 : Math.sign(dest - p.x)
+    }
+  }
+  if(owner===1)cpuShotDecision(p,o);
+  return (owner === 1 && (p.charge >= 0 || p.dunk) ? 0 : aiDir) * [.83, 1.02, 1.14][diff]
+}
+
+// Original procedural nylon, hollow leather impacts and damped steel resonances.
+let hissBuffer=null,lastRimSfx=-1;
+function rustle(delay,dur,start,end,vol,q=.85){if(!sfx||!ac)return;if(!hissBuffer){hissBuffer=ac.createBuffer(1,Math.ceil(ac.sampleRate*.65),ac.sampleRate);let out=hissBuffer.getChannelData(0);for(let i=0;i<out.length;i++)out[i]=Math.random()*2-1}let src=ac.createBufferSource(),bp=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+delay;src.buffer=hissBuffer;bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(start,t);bp.frequency.exponentialRampToValueAtTime(end,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+dur*.19);g.gain.exponentialRampToValueAtTime(.0001,t+dur);src.connect(bp);bp.connect(g);g.connect(ac.destination);src.start(t,Math.random()*.15,dur);src.onended=()=>{src.disconnect();bp.disconnect();g.disconnect()}}
+function swish(){rustle(0,.085,1700,5100,.24);rustle(.026,.19,6600,2250,.21,1.1);rustle(.106,.105,3900,1600,.09);rustle(.163,.13,2900,1200,.024)}
+function hardware(strength){if(!ac||!sfx||ac.currentTime-lastRimSfx<.065)return;lastRimSfx=ac.currentTime;let v=.045*strength;tone(465,.18,'sine',v,432);tone(807,.105,'sine',v*.63,772);rustle(0,.042,3200,710,.11*strength)}
+function bounceSound(speed){let f=clamp(speed/520,.18,1);tone(156,.112,'sine',.12*f,65);tone(248,.055,'sine',.035*f,169);rustle(0,.055,1800,380,.18*f)}
+function scoreAt(k) {
+  if(shot)settleWhistle(shot);B.boardShooter=null;B.carom=false;
+  nets[k].awake=1.7;nets[k].pulse=.27;swish();if(shot?.dunk)hardware(1.4);
+  if (solo()) {
+    shot = null;
+    owner = last = 0;
+    P[0].charge = -1;
+    notice = 'SWISH';
+    nt = .6;
+    hold();
+    return
+  }
+  let i = 1 - k,
+    points = shot && shot.i === i ? shot.value : 2,
+    extra = shot?.foul && shot.i === i,
+    poster = shot?.poster;
+  if (shot?.i === i) {
+    if (shot.foul) recordAttempt(shot, true);
+    stat(i, points === 1 ? 'FTM' : 'FGM');
+    if (points === 3) stat(i, '3PM');
+  }
+  stat(i, 'PTS', points);
+  reboundLive = false;
+  looseFrom = -1;
+  scores[i] += points;
+  const fired = shot?.i === i && heatResult(i, true);
+  shake = poster ? 11 : shot?.dunk ? 6 : 3;
+  notice = extra ? 'AND-1!' : shot?.putback?'PUTBACK +2':poster ? 'POSTER! +2' : `+${points}  ${i?opp():'P1'}`;
+  if (fired) notice = (i ? opp() : names[0]) + ' · TAKEOVER';
+  nt = next = .85;
+  tone(880, .18, 'triangle', .09, 320);
+  for (let n = 0; n < (poster ? 68 : 28); n++) fx.push({
+    x: hoops[k],
+    y: CFG.rim,
+    vx: (rand() - .5) * (poster ? 400 : 240),
+    vy: -rand() * 240,
+    l: .9,
+    c: [lime, orange, paper, blue][n % 4]
+  });
+  resumeSide = k;
+  if (extra) queued = {
+    i,
+    left: 1,
+    and: true
+  };
+  if (ft) {
+    ft.left--;
+    if (ft.left) queued = ft;
+    ft = null
+  }
+  shot = null;
+  if (!queued && won()) finish()
+}
+
+function won() {
+  return timed ? clock <= 0 && scores[0] !== scores[1] : Math.max(...scores) >= CFG.target
+}
+
+function miss() {
+  if (!shot) return false;
+  let q=shot; settleWhistle(q);
+  if (!solo()) heatResult(q.i, false);
+  if (q.blockBy != null && !q.foul) stat(q.blockBy, 'BLK');
+  shot = null;
+  if (!ft && !q.foul) return false;
+  if (ft) {
+    ft.left--;
+    if (ft.left) queued = ft;
+    ft = null
+  } else queued = {
+    i: q.i,
+    left: q.value,
+    and: false
+  };
+  owner = -1;
+  next = nt = .72;
+  resumeSide = 1 - q.i;
+  notice = q.foul ? 'SHOOTING FOUL' : 'FREE THROW MISSED';
+  return true
+}
+
+function freeStart(f) {
+  inbound(f.i, 'FOUL SHOT');
+  ft = f;
+  P[f.i].x = hoops[1 - f.i] + (f.i ? 1 : -1) * 155;
+  P[1 - f.i].x = 500;
+  for (let p of P) {
+    let dx = p.x - p.pts[1].x;
+    p.pts.forEach(n => {
+      n.x += dx;
+      n.px += dx
+    })
+  }
+  hold();
+  notice = (f.and ? 'AND-1' : 'FOUL SHOT') + ' · ' + f.left + ' LEFT';
+  nt = 2;
+  ft.wait = .72;
+  aiAim = .69 + (rand() - .5) * [.22, .16, .11][diff]
+}
+
+function step(h) {
+  age += h;swatFlash=Math.max(0,swatFlash-h);
+  if (!solo() && !ft && !queued && !next) {
+    liveSeconds += h;
+    let whole = Math.floor(liveSeconds / 60);
+    for (let i = 0; i < (mode || touring() ? 2 : 1); i++)
+      if (whole > ledger[i].MIN) stat(i, 'MIN', whole - ledger[i].MIN);
+  }
+  cloth(h);
+  if (timed && !ft && !queued && !next) {
+    clock = Math.max(0, clock - h);
+    if (!clock && !shot && scores[0] !== scores[1]) {
+      finish();
+      return
+    }
+  }
+  nt = Math.max(0, nt - h);
+  shake = Math.max(0, shake - 16 * h);
+  waves = waves.map(v => Math.max(0, v - h * 1.6));
+  for (let n of fx) {
+    n.x += n.vx * h;
+    n.y += n.vy * h;
+    n.vy += 440 * h;
+    n.l -= h
+  }
+  fx = fx.filter(n => n.l > 0);
+  if (next) {
+    // A made ball continues through the net; the scoring chassis throws both arms up.
+    B.y = Math.min(CFG.floor - B.r, B.y + B.vy * h);
+    B.vy += CFG.g * h;
+    B.angle += B.spin * h;
+    for (let p of P) {
+      p.vy += CFG.g * h;
+      p.y = Math.min(CFG.floor - 40, p.y + p.vy * h);
+      p.pose = Math.max(0, p.pose - h);
+      rig(p, h)
+    }
+    next -= h;
+    if (next <= 0) {
+      next = 0;
+      if (queued) {
+        let q = queued;
+        queued = null;
+        freeStart(q)
+      } else if (won()) finish();
+      else inbound(resumeSide, 'INBOUND')
+    }
+    return
+  }
+  if (ft) {
+    if (ft.wait < 0 && owner === ft.i) {
+      notice = (ft.i ? opp() : 'P1') + ' · FREE THROW';
+      nt = .12
+    }
+    ft.wait -= h;
+    if (ft.i === 1 && !mode && owner === 1 && ft.wait <= 0) {
+      if (P[1].charge < 0) action(1);
+      if (P[1].charge / .84 >= aiAim) release(1)
+    }
+  }
+  let cpu = mode || ft || solo() || P[1]?.spill ? 0 : goat() ? legendAI(h) : ai(h);
+  updateTrail(h);
+  for (let p of P) {
+    let i = p.i,
+      m = i ? (mode ? (+!!keys.ArrowRight) - (+!!keys.ArrowLeft) : cpu) : (+!!keys.KeyD) - (+!!keys.KeyA);
+    if(p.spill?.v===4&&!p.spill.called&&age-p.spill.at>.09&&[0,2,4,6].some(j=>[0,1,2].some(k=>jointGap(p.pts[j],P[0].pts[k])<24))){p.spill.called=true;p.pf=(p.pf||0)+1;notice='DEFENSIVE TRIP · FOUL';nt=1.25;if(owner===0&&!shot){P[0].protectedUntil=age+2.5;posClock.shot=CFG.shotLimit}else if(shot?.i===0&&!shot.counted)shot.foul=true}
+    if(p.spill){p.mt-=h;p.flop=1;p.x=clamp(p.pts[1].x,23,977);continue}
+    if (ft) m=0;
+    if(owner!==i&&p.vx*(i?1:-1)>95)motion(p).pursuit=age+.28;
+    m=driveMotion(p,m,h);
+    p.reach = Math.max(0, (p.reach || 0) - h);
+    if (p.reach > 0) m *= .36;
+    if (p.lay) {
+      p.lay.u += h / .42;
+      if (p.lay.u >= 1) p.lay = null;
+      else if (!p.lay.sent) m *= .55
+    }
+
+    p.contact = Math.max(0, (p.contact || 0) - h);
+    if (p.dunk) {
+      advanceDunk(p, h);
+      continue
+    }
+    p.cool = Math.max(0, p.cool - h);
+    p.mt -= h;
+    p.pose -= h;
+    p.land = Math.max(0, p.land - h);
+    p.flop = Math.max(0, p.flop - h);
+    if(p.charge>=0){p.charge+=h;let mv=motion(p);if(mv.combo&&mv.comboLift&&p.charge>=.26){mv.comboLift=false;if(grounded(p))jump(p.i)}}
+    if (p.crouch) {
+      p.crouch -= h;
+      if (p.crouch <= 0) {
+        p.crouch = 0;
+        p.vy = -548;
+        tone(100, .08, 'sine', .03, 230)
+      }
+    }
+    p.vx += (m * 255 * (p.hot ? 1.19 : 1) * (p.flop ? .25 : 1) - p.vx) * Math.min(1, 11 * h);
+    p.skid = (p.skid || 0) * Math.exp(-h * 7);
+    p.x = clamp(p.x + (p.vx + p.skid) * h, 23, 977);
+    p.vy += CFG.g * h;
+    p.y += p.vy * h;
+    if (p.y >= CFG.floor - 40) {
+      if (p.vy > 140 || p.recoil && p.vy > 60) {
+        p.land = clamp(p.vy / 1900 + .12 * (p.recoil || 0), .08, .44);
+        if (p.recoil) {
+          p.flop = p.fallTime = .32 + p.recoil * .25;
+          p.fallSide = -p.f;
+          p.recoil = 0
+        }
+      }
+      p.vy = 0;
+      p.y = CFG.floor - 40
+    }
+    p.f = owner === i || p.charge >= 0 ? (i ? -1 : 1) : Math.abs(p.vx) > 20 ? Math.sign(p.vx) : p.f;
+    p.step += Math.abs(p.vx) * h * .049
+  }
+  let [u, v] = P, dx = v ? v.x - u.x : Infinity;
+  if (v && !v.spill && !ft && !u.dunk && !v.dunk && !u.lay && !v.lay && Math.abs(dx) < 29 && Math.abs(u.y - v.y) < 52) {
+    if(!bodyTouch && checkCharge(u,v))return;bodyTouch=true;
+    let sign = dx < 0 ? -1 : 1,
+      t = (29 - Math.abs(dx)) * .5;
+    u.x = clamp(u.x - sign * t, 23, 977);
+    v.x = clamp(v.x + sign * t, 23, 977);
+    if ((u.vx - v.vx) * sign > 350 && !u.flop && !v.flop) {
+      let q = Math.abs(u.vx) > Math.abs(v.vx) ? v : u;
+      q.flop = q.fallTime = .65;
+      q.fallSide = (q === v ? sign : -sign);
+      q.skid = q.fallSide * Math.min(135, Math.abs(u.vx - v.vx) * .25);
+      q.charge = -1;
+      q.vy = -100;
+      shake = 3;
+      if (owner === q.i) {
+        looseFrom = q.i;
+        reboundLive = false;
+        shot = null;
+        owner = -1;
+        B.vx = q.vx * .7;
+        B.vy = -165;
+        B.ghost = .18
+      }
+    }
+  }
+  if(!v||Math.abs(dx)>36||Math.abs(u.y-v.y)>59)bodyTouch=false;
+  P.forEach(p => rig(p, h));
+  if(!solo()&&!ft&&!next){
+    if(owner>=0&&P[owner].charge>=0)sampleContact(owner);
+    if(shot && !shot.whistleDone){
+      if(age-shot.releaseTime<=.105)shot.contactPower=Math.max(shot.contactPower||0,sampleContact(shot.i));
+      if(age-shot.releaseTime>.105||shot.contactPower>.84)settleWhistle(shot)
+    }
+  }
+  if (owner >= 0) {
+    let lay = P[owner].lay;
+    if (lay && !lay.sent && lay.u >= .72) {
+      hold();
+      lay.sent = true;
+      launchBall(owner, lay.offset, true);
+      return
+    }
+    if (!solo() && tickPossession(h)) return;
+    hold();
+    return
+  }
+  if (looseFrom >= 0 && tickPossession(h)) return;
+  let oldX=B.x,oldY=B.y;
+  // Perfect releases keep their ballistic arc, but no rim, foot or hand can revoke a green.
+  if(shot?.perfect){B.x+=B.vx*h;B.y+=(B.vy+=CFG.g*h)*h;B.angle+=B.spin*h;if(B.vy>0&&B.y>=CFG.rim){let k=1-shot.i;B.x=hoops[k];B.y=CFG.rim;scoreAt(k)}return}
+  B.ghost -= h;
+  let lift = .00095 * B.spin;
+  B.vx += (-B.vy * lift) * h;
+  B.vy += (CFG.g + B.vx * lift) * h;
+  B.x += B.vx * h;
+  B.y += B.vy * h;
+  B.angle += B.spin * h;
+  if (B.y > CFG.floor - B.r) {
+    B.y = CFG.floor - B.r;
+    B.carom=true;if(miss())return;
+    if (B.vy > 58) {
+      bounceSound(B.vy);
+      surface(0, -1, .62)
+    } else {
+      B.vy = 0;
+      B.vx *= Math.exp(-1.08 * h);
+      B.spin += (B.vx / B.r - B.spin) * (1 - Math.exp(-8 * h))
+    }
+  }
+  for (let k = 0; k < 2; k++) {
+    let hx = hoops[k],
+      bx = hx + (k ? 30 : -30),
+      dy = B.y - CFG.rim;
+    if (Math.abs(B.x - bx) < 11 && dy > -66 && dy < 2) {
+      if (shot)shot.metRim=true;B.carom=true;
+      let s = B.x < bx ? -1 : 1;
+      B.x = bx + 11 * s;
+      surface(s, 0, .71)
+    }
+    for (let rx of [hx - 22, hx + 22]) {
+      let dx = B.x - rx,
+        d = Math.hypot(dx, dy);
+      if (d < 12 && d) {
+        if (shot)shot.metRim=true;B.carom=true;
+        let nx = dx / d,
+          ny = dy / d,
+          dot = B.vx * nx + B.vy * ny;
+        B.x += nx * (12 - d);
+        B.y += ny * (12 - d);
+        if (dot < 0) {
+          surface(nx, ny, .69);
+          hardware(clamp(-dot/310,.28,1))
+        }
+      }
+    }
+    if (shot && oldY < CFG.rim && B.y >= CFG.rim && Math.abs(B.x - hx) < 19 && B.vy > 0) {
+      B.vx *= .28;
+      B.vy *= .46;
+      scoreAt(k);
+      return
+    }
+  }
+  if (B.x < -10 || B.x > 1010) {
+    if (looseFrom >= 0) stat(looseFrom, 'TOV');
+    if (!miss()) {
+      if (solo()) recall();
+      else inbound(1 - last, 'OUT OF BOUNDS')
+    }
+    return
+  }
+  if(!ft)resolveLoose(oldX,oldY);
+}
+
+// Stadium is painted once. Only actors, net weave and effects repaint each frame.
+const stadium = document.createElement('canvas');
+stadium.width = 1000;
+stadium.height = 500;
+{
+  let c = stadium.getContext('2d');
+  rect(c, 0, 0, 1000, 500, '#dfddc9');
+  for (let i = 0; i < 12; i++) {
+    path(c, [
+      [i * 100 - 60, 0],
+      [i * 100 - 36, 0],
+      [i * 100 + 40, 148],
+      [i * 100 + 15, 148]
+    ], '#c8c8b8', null)
+  }
+  rect(c, 0, 60, 1000, 54, ink);
+  for (let i = 0; i < 5; i++) {
+    txt(c, 'JUST BALL!', i * 230 + 12, 96, 24, '#d4ed69');
+    txt(c, '///', i * 230 + 162, 96, 23, orange)
+  }
+  for (let j = 0; j < 4; j++) {
+    let y = 151 + j * 42;
+    rect(c, 0, y + 2, 1000, 14, '#9eaa99');
+    for (let i = 0; i < 38; i++) {
+      let x = i * 28 + (j % 2) * 14,
+        y1 = y + Math.sin(i * 7 + j) * 4,
+        col = ['#969e8e', '#84978c', '#a1a695', '#8c9f93'][Math.abs((i * 17 + j * 7) % 4)];
+      circ(c, x, y1 - 10, 6, col);
+      path(c, [
+        [x - 10, y + 4],
+        [x - 7, y1 - 4],
+        [x + 5, y1 - 4],
+        [x + 10, y + 4]
+      ], col, null)
+    }
+  }
+  rect(c, 0, 303, 1000, 33, '#444a3c');
+  for (let i = 0; i < 8; i++) txt(c, i % 2 ? 'COURT 01' : '// JB', i * 139, 326, 16, '#d7ddba');
+  rect(c, 0, 336, 1000, 164, '#e1af72');
+  for (let i = 0; i < 20; i++) line(c, [i * 65, 336], [i * 100 - 300, 500], '#ce995e', 1);
+  for (let j = 0; j < 6; j++) line(c, [0, 341 + j * 31], [1000, 341 + j * 31], '#ce995e', 1);
+  line(c, [500, 337], [500, 500], paper, 3);
+  c.beginPath();
+  c.ellipse(500, 426, 82, 29, 0, 0, 7);
+  c.strokeStyle = paper;
+  c.lineWidth = 3;
+  c.stroke();
+  for (let s of [0, 1]) {
+    c.save();
+    c.translate(s * 1000, 0);
+    c.scale(s ? -1 : 1, 1);
+    path(c, [
+      [0, 386],
+      [130, 386],
+      [169, 458],
+      [0, 458]
+    ], '#d98e5f', paper, 3);
+    c.beginPath();
+    c.ellipse(0, 423, hoops[0] + ARC, 70, 0, -1.57, 1.57);
+    c.stroke();
+    line(c, [hoops[0] + ARC, 415], [hoops[0] + ARC, 443], paper, 4);
+    line(c, [hoops[0] + 155, 415], [hoops[0] + 155, 440], paper, 3);
+    c.save();
+    c.translate(hoops[0] + ARC + 8, 453);
+    c.scale(s ? -1 : 1, 1);
+    txt(c, '3 PT', s ? -30 : 0, 0, 12, ink);
+    c.restore();
+    // Glass edge in a shallow three-quarter view, gusseted bracket and foam pad.
+    let ry=CFG.rim,G=c.createLinearGradient(42,ry-70,72,ry);G.addColorStop(0,'#d8fcffbe');G.addColorStop(.5,'#8fbcc567');G.addColorStop(1,'#b5d3dbbb');
+    for(let [y1,y2] of [[-20,-34],[-2,-34],[-64,-43]]){line(c,[0,ry+y1],[61,ry+y2],'#28343c',6);line(c,[0,ry+y1-1],[61,ry+y2-1],'#81939c',2)}
+    path(c,[[45,ry-77],[68,ry-69],[68,ry+3],[45,ry-5]],G,'#394b54',2.6);line(c,[48,ry-74],[65,ry-68],'#efffff',1.7);path(c,[[51,ry-37],[64,ry-33],[64,ry-10],[51,ry-14]],null,'#f4fffb',1.6);line(c,[46,ry-4],[68,ry+3],'#344656',4);line(c,[67,ry-4],[77,ry],'#672c20',5);line(c,[68,ry+2],[77,ry],'#ce6635',2);for(let cy of [-59,-9])circ(c,64,ry+cy,1.7,'#cfe4e5');
+    c.restore()
+  }
+}
+
+// Position and both clocks belong to the possession, not to a single frame of
+// ball contact. A fumble recovered by its owner does not buy another ten seconds.
+let posClock = {
+  team: -1,
+  front: false,
+  back: 10,
+  shot: 24
+};
+
+function newPossession(i) {
+  if(P[i].move){P[i].move.grab=0;P[i].move.dir=0;P[i].move.jukeAt=-9}
+  P[i].protectedUntil = age + 2.4;
+  posClock = {
+    team: i,
+    front: i ? P[i].x <= 500 : P[i].x >= 500,
+    back: CFG.advanceLimit,
+    shot: CFG.shotLimit
+  };
+  route = null;
+  aiT = 0
+}
+
+function tickPossession(h) {
+  if (ft || queued || next || shot || posClock.team < 0) return false;
+  const z = posClock,
+    i = z.team;
+  if (owner === i && (i ? P[i].x <= 500 : P[i].x >= 500)) z.front = true;
+  z.shot = Math.max(0, z.shot - h);
+  if (!z.front) z.back = Math.max(0, z.back - h);
+  if ((!z.front && z.back < 1e-7) || z.shot < 1e-7) {
+    let msg = !z.front && z.back < 1e-7 ? 'BACKCOURT VIOLATION' : 'SHOT CLOCK VIOLATION';
+    stat(i, 'TOV');
+    tone(160, .18, 'sawtooth', .045, 86);
+    inbound(1 - i, msg);
+    nt = 1.45;
+    return true
+  }
+  return false
+}
+
+function hud() {
+  $('exitGym').hidden = !solo();
+  $('recallBtn').hidden = !solo();
+  $('posHud').hidden = solo();
+  $('clock').hidden = solo();
+  $('seriesHud').hidden = !goat()&&!touring();if(touring())$('seriesHud').textContent='TOURNAMENT · '+(league.phase==='season'?'G'+(league.log.length+1)+'/82':roundNames[league.rounds.length-1]+' · '+tourPair().w.join('–'));
+  if (goat()) $('seriesHud').textContent = `THE GOAT · G${series.played+1} · SERIES ${series.w.join('–')}${series.champ!==null?' · EXH':''}`;
+  if (solo()) {
+    $('score').textContent = 'PRACTICE';
+    $('status').textContent = $('liveStatus').textContent = 'OPEN GYM · ATTACK →';
+    return
+  }
+
+  let text = `P1  ${scores[0]}   :   ${scores[1]}  ${opp()}`;
+  if ($('score').textContent !== text) $('score').textContent = text;
+  let t = Math.ceil(clock);
+  $('clock').textContent = timed ? (t ? `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}` : 'SUDDEN DEATH') : `FIRST TO ${CFG.target}`;
+  $('status').textContent = ft ? 'FREE THROW · ' + ft.left + ' LEFT' : owner < 0 ? 'LOOSE BALL' : `${owner?opp():'P1'} POSSESSION`;
+  let flames = P.filter(p => p.hot).map(p => `${p.i?opp():'P1'} HOT · ${3-(p.heatMiss||0)} misses left`);
+  $('liveStatus').textContent = flames.length ? flames.join(' / ') : $('status').textContent;
+  let live = !ft && !queued && !next && !shot && (owner >= 0 || looseFrom >= 0),
+    z = posClock;
+  let count = n => Math.max(0, Math.ceil(n - 1e-7));
+  let label = live ? `SHOT ${count(z.shot)}${z.front?'':'  ·  CROSS '+count(z.back)}` : 'SHOT —';
+  if ($('posHud').textContent !== label) $('posHud').textContent = label;
+  $('posHud').classList.toggle('urgent', live && (z.shot <= 5 || !z.front && z.back <= 3));
+}
+
+function render() {
+  let c = ctx;
+  c.save();
+  c.scale($('court').width / 1000, $('court').height / 500);
+  if (shake) c.translate(Math.sin(age * 101) * shake, Math.cos(age * 79) * shake * .6);
+  c.drawImage(stadium, 0, 0);
+  for (let k = 0; k < 2; k++) {
+    let x = hoops[k],
+      y = CFG.rim,
+      net = nets[k];
+    drawNet(c,net,false);
+  }
+  for (let p of P) {
+    c.beginPath();
+    c.ellipse(p.x, CFG.floor, 22, 4, 0, 0, 7);
+    c.fillStyle = '#4a392c44';
+    c.fill();
+    if (p.hot) drawHeat(c, p);
+    robot(c, p.pts.map(n => [n.x, n.y]), p.k, p.f, p.i ? (p.number||'02') : jersey);
+    let y = p.y - 78,
+      x = clamp(p.x, 57, 943);
+    c.textAlign = 'center';
+    if (p.charge >= 0 || p.mark && age - p.mark.time < .65) {
+      drawMeter(c, p);
+      if (p.charge < 0) {
+        txt(c, p.msg, x, y - 2, 14, p.green ? '#174817' : ink)
+      }
+    } else if (p.mt > 0) {
+      txt(c, p.msg, x, y, 14)
+    } else {
+      rect(c, x - 19, y - 9, 38, 17, ink);
+      txt(c, p.i ? (opp()) : 'P1', x, y + 4, 13, paper)
+    }
+    c.textAlign = 'left'
+  }
+  drawTrail(c);
+  ball(c, B.x, B.y, B.r, B.angle);
+  for(let m of nets)drawNet(c,m,true);
+  for (let n of fx) rect(c, n.x, n.y, 5, 5, n.c);
+  if (nt > 0) {
+    c.textAlign = 'center';
+    let w = Math.max(200, notice.length * 14);
+    rect(c, 500 - w / 2, 15, w, 31, ink);
+    txt(c, notice, 500, 37, 20, lime);
+    c.textAlign = 'left'
+  }
+  if(swatFlash>0){c.save();c.globalAlpha=.14*swatFlash/.14;rect(c,0,0,1000,500,'#ffe3b0');c.restore()}
+  drawRecordBanner(c);
+  c.restore();
+  hud()
+}
+// Fullscreen lifecycle. Match HUD and pointer controls share the fullscreen root.
+const arenaEl = $('arena');
+arenaEl.appendChild($('touch'));
+let fsIntent = false;
+
+function fsElement() {
+  return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement
+}
+
+function fitCourt() {
+  let on=!!fsElement()&&['play','paused'].includes(state);
+  arenaEl.classList.toggle('full', on);
+  if (on) {
+    let spare = Math.max(1, innerHeight - arenaEl.querySelector('.hud').offsetHeight - $('touch').offsetHeight - 2);
+    arenaEl.style.setProperty('--game-width', Math.min(innerWidth, spare * 2) + 'px')
+  }
+  let w = $('court').clientWidth;
+  if (w) {
+    w = 2 * Math.round(clamp(w * (window.devicePixelRatio || 1), 500, 2200) / 2);
+    if ($('court').width !== w) {
+      $('court').width = w;
+      $('court').height = w / 2
+    }
+  }
+}
+
+for(let ev of ['click','keydown'])document.addEventListener(ev,()=>{if(!fsElement())full(true)},{once:true,capture:true});
+function full(on) {
+  if(on&&fsElement()){fitCourt();return}
+  fsIntent = on;
+  try {
+    let el = on ? document.documentElement : document,
+      fn = on ? (el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen || el.mozRequestFullScreen || el.msRequestFullscreen) : (el.exitFullscreen || el.webkitExitFullscreen || el.webkitCancelFullScreen || el.mozCancelFullScreen || el.msExitFullscreen);
+    if (fn && (!on || document.fullscreenEnabled !== false && navigator.userActivation?.isActive !== false) && (on || fsElement())) {
+      let result = fn.call(el);
+      if (result && result.catch) result.catch(() => {})
+    }
+  } catch {}
+  fitCourt()
+}
+for (let ev of ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange']) document.addEventListener(ev, () => {
+  if (fsElement() === arenaEl && !fsIntent) {
+    fitCourt();
+    return
+  }
+  fitCourt()
+});
+addEventListener('resize', fitCourt);
+// Every attempt retains its release-time metadata until a make or terminal miss.
+let shot = null,
+  ft = null,
+  queued = null,
+  resumeSide = 0,
+  foulReady = 0,
+  nets = [];
+
+function resetSystems() {
+  bodyTouch=false;swatFlash=0;
+  recentPlans = [];
+  route = null;
+  shot = ft = queued = null;
+  foulReady = 0;
+  nets = hoops.map(netMesh)
+}
+
+function surface(nx, ny, e) {
+  let vn = B.vx * nx + B.vy * ny;
+  if (vn >= 0) return;
+  let tx = -ny,
+    ty = nx,
+    slip = B.vx * tx + B.vy * ty - B.spin * B.r,
+    j = clamp(-slip * .22, -Math.abs(vn) * .19, Math.abs(vn) * .19);
+  B.vx -= (1 + e) * vn * nx - j * tx;
+  B.vy -= (1 + e) * vn * ny - j * ty;
+  B.spin = clamp(B.spin - 2 * j / B.r, -40, 40)
+}
+// Pinned, tapered mesh with structural and diagonal links. The moving ball
+// displaces individual knots; damping and a weak rest spring settle the net.
+// A tubular cord mesh: alternate rings are offset half a knot, producing true
+// diamonds. Z is physical depth; the camera sees just a little of the rim top.
+function netMesh(cx){let pts=[],edges=[],n=12,rows=6;for(let r=0;r<rows;r++)for(let j=0;j<n;j++){let th=(j+(r%2)*.5)*2*Math.PI/n,R=[22,21,17.9,14,11.4,10.6][r],x=cx+R*Math.cos(th),z=R*Math.sin(th),y=CFG.rim+r*7.6;pts.push({x,y,z,ox:x,oy:y,oz:z,px:x,py:y,pz:z,pin:r===0});let k=r*n+j;if(r){for(let h of [j,(j+(r%2?1:-1)+n)%n])edges.push([k,(r-1)*n+h,1]);edges.push([k,r*n+(j+1)%n,.28]);if(r>1)edges.push([k,(r-2)*n+j,.13])}}for(let e of edges){let a=pts[e[0]],b=pts[e[1]];e.push(Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z))}return {cx,pts,edges,awake:0,pulse:0}}
+function cloth(h){for(let m of nets){let near=Math.abs(B.x-m.cx)<35&&B.y>CFG.rim-12&&B.y<CFG.rim+52;if(near)m.awake=1.7;if(m.awake<=0)continue;m.awake-=h;let pulse=m.pulse||0;m.pulse=Math.max(0,pulse-h);for(let n of m.pts){if(n.pin)continue;let vx=(n.x-n.px)*.971,vy=(n.y-n.py)*.971,vz=(n.z-n.pz)*.971;n.px=n.x;n.py=n.y;n.pz=n.z;n.x+=vx+(n.ox-n.x)*48*h*h;n.z+=vz+(n.oz-n.z)*48*h*h;n.y+=vy+((n.oy-n.y)*45+85)*h*h;if(pulse){let wave=Math.exp(-((n.oy-CFG.rim-(.27-pulse)*210)**2)/120)*pulse/.27;n.y+=wave*.28;n.x+=(n.ox-m.cx)*wave*.012;n.z+=n.oz*wave*.012}if(near){let dx=n.x-B.x,dy=n.y-B.y,d=Math.hypot(dx,dy,n.z)||.01;if(d<12){let f=(12/d-1)*.68;n.x+=dx*f;n.y+=dy*f+clamp(B.vy*h,-2,3)*.15;n.z+=n.z*f}}}for(let it=0;it<3;it++)for(let [i,j,k,l] of m.edges){let a=m.pts[i],b=m.pts[j],x=b.x-a.x,y=b.y-a.y,z=b.z-a.z,d=Math.hypot(x,y,z)||.001,f=(1-l/d)*k*(b.pin?1:.5);if(!a.pin){a.x+=x*f;a.y+=y*f;a.z+=z*f}if(!b.pin){b.x-=x*f;b.y-=y*f;b.z-=z*f}}}}
+function drawNet(c,m,front){c.save();c.lineCap='round';c.beginPath();for(let [i,j,k] of m.edges){if(k!==1)continue;let a=m.pts[i],b=m.pts[j];if((a.z+b.z>=0)!==front)continue;c.moveTo(a.x,a.y+a.z*.19);c.lineTo(b.x,b.y+b.z*.19)}c.lineWidth=front?2.15:1.15;c.strokeStyle=front?'#596061':'#a9bebd';c.stroke();if(front){c.lineWidth=1.22;c.strokeStyle='#fcfaf0';c.stroke()}c.beginPath();c.ellipse(m.cx,CFG.rim,22,4.2,0,front?0:Math.PI,front?Math.PI:2*Math.PI);c.strokeStyle='#70331e';c.lineWidth=4.8;c.stroke();c.strokeStyle=front?'#ff853f':'#cc5d29';c.lineWidth=2.9;c.stroke();c.restore()}
+// Five motion families × six approach styles; four longer poster choreographies.
+const dunks = Array.from({
+  length: 34
+}, (_, id) => ({
+  id,
+  family: id < 30 ? Math.floor(id / 6) : id - 30,
+  style: id < 30 ? id % 6 : id - 30,
+  poster: id >= 30
+}));
+const ease = x => {
+  x = clamp(x, 0, 1);
+  return x * x * (3 - 2 * x)
+};
+
+function beginDunk(p, hx, putback=false) {
+  let o = P[1 - p.i],
+    close = !!o && Math.abs(o.x - p.x) < 65 && Math.abs(o.y - p.y) < 145,
+    poster = !putback && rand() < (close ? .19 : .065),
+    v = dunks[poster ? 30 + Math.floor(rand() * 4) : Math.floor(rand() * 30)];
+  if (v.id === p.prevDunk) v = dunks[poster ? 30 + (v.id - 29) % 4 : (v.id + 1) % 30];
+  p.prevDunk = v.id;
+  let roll=!poster&&!putback?rand():1,sig=roll<.037?'axe':roll<.069?'left360':null;
+  p.dunk = {sig,
+    v,
+    hx,
+    t: 0,
+    phase: 0,
+    putback,dur:sig?(sig==='axe'?.66:.76):putback?.27:poster?.78:.44,
+    x: p.x,
+    y: p.y
+  };
+  shot.putback=putback;shot.poster = poster;
+  shot.dunk = true;
+  p.msg=sig==='axe'?'TOMAHAWK!':sig==='left360'?'LEFT-HAND 360!':putback?'PUTBACK!':poster?'POSTER!':'DUNK!';
+  p.mark = null;
+  tone(210, .12, 'triangle', .08, 420)
+}
+
+function advanceDunk(p, h) {
+  let d = p.dunk;
+  d.t += h;
+  let t = clamp(d.t / d.dur, 0, 1);
+  d.phase = d.v.poster ? (t < .4 ? t * 1.38 : t < .66 ? .552 + (t - .4) * .16 : .594 + (t - .66) * 1.194) : t;
+  let u = ease(d.phase),
+    dir = p.i ? -1 : 1;
+  p.f = dir;
+  p.vx = p.vy = 0;
+  p.x = d.x + (d.hx - dir * 12 - d.x) * u;
+  p.y = d.y + (CFG.rim + 30 - d.y) * u - Math.sin(Math.PI * u) * (d.v.poster ? 31 : 18);
+  if (t >= 1) {
+    let hand=p.pts[d.sig==='left360'?4:6];
+    B.x = clamp(hand.x, d.hx - 5, d.hx + 5);
+    B.y = Math.min(CFG.rim - 5, hand.y - 5);
+    B.vx = (d.hx - B.x) * 3;
+    B.vy = d.v.poster ? 330 : 245;
+    B.spin = dir * 7;
+    B.ghost = .22;
+    owner = -1;
+    last = p.i;
+    p.pose = .21;
+    p.dunk = null;
+    p.vy = 75;
+    p.cool = .45
+  }
+}
+
+// Layered shot keys: feet load before the elbow rises; guide hand peels away
+// on release. The fixed-step rig interpolates these targets, including on landing.
+// Ball-tracking reach fades across load, takeoff, overhead extension and tuck.
+function livePose(p,a,air,h){let m=motion(p),dx=B.x-p.x,s=p.f,watch=owner<0&&!ft&&!next&&!p.flop&&!p.dunk&&!p.lay,block=watch&&shot&&shot.i!==p.i&&B.vy<0,board=watch&&!block&&(reboundLive||!shot),low=board&&B.y>p.y-3&&Math.abs(dx)<58;
+ let want=(board&&(air||p.crouch||low)||block&&air)&&Math.abs(dx)<125?1:0;m.track=(m.track||0)+(want-(m.track||0))*(1-Math.exp(-19*h));let w=m.track;
+ function t(i,x,y,mix=w){a[i][0]+=(x-a[i][0])*mix;a[i][1]+=(y-a[i][1])*mix}
+ if(w>.002){let side=clamp(dx/2,-22,22),chase=block&&p.vx*(shot.i?-1:1)>68,sy=low?30:p.crouch?-30:-58,body=low?15:p.crouch?8:-2;t(1,side*.17,body);t(0,side*.47,-22+body+(low?12:0));t(2,side*.55,-40+body+(low?14:0));t(5,side+10,sy+13);t(6,side+(chase?9:5),sy);t(3,chase?-s*20:side-12,chase?-9:sy+15);t(4,chase?-s*25:side-5,chase?-1:sy+2);t(7,-s*14,air?10:17);t(9,s*13,air?6:17);t(8,-s*20,air?26:38);t(10,s*15,air?24:38)}
+ if(p.dunk||p.lay){let u=p.dunk?p.dunk.phase:p.lay.u,load=Math.sin(Math.PI*clamp(u/.45,0,1)),unfold=ease((u-.33)/.4),pend=Math.sin(2*Math.PI*u);a[1][0]-=s*6*load;a[0][0]+=s*(7*load-4*pend);a[2][0]+=s*(10*load-5*pend);a[7][0]-=s*11*load;a[8][1]-=9*load;a[9][0]+=s*11*(1-unfold);a[10][0]-=s*14*unfold;if(p.lay){a[4][0]-=s*14*unfold;a[5][1]-=5*unfold;a[6][1]-=7*unfold}}
+}
+function signaturePose(p,a){let d=p.dunk;if(!d?.sig)return;let u=d.phase,f=p.f,load=Math.sin(Math.PI*ease(u/.75)),finish=ease((u-.53)/.33),lift=Math.sin(Math.PI*u);if(d.sig==='axe'){a[0]=[-f*9*load,-24];a[2]=[-f*12*load,-43];a[5]=[f*(-19*load+9*finish),-32-10*load];a[6]=[f*(-16*load+16*finish),-46-13*Math.sin(Math.PI*finish)+8*finish];a[4]=[f*(18-36*finish),-21+14*finish];a[7]=[-f*16,8];a[8]=[-f*(14+15*load),22];a[9]=[f*15,6+10*finish]}else{let t=ease(u/.85)*2*Math.PI,yaw=Math.cos(t),sweep=Math.sin(t);for(let j of [3,4,5,6,7,8,9,10])a[j][0]*=yaw;a[0][0]=f*6*sweep;a[2][0]=f*(9*sweep+2*finish);a[3]=[f*(17*yaw+5*sweep),-19-18*finish];a[4]=[f*(23*yaw+10*sweep-9*finish),-20-31*finish+6*ease((u-.9)/.1)];a[6]=[-f*26*yaw,-12-14*lift];a[7][1]-=9*lift;a[10][1]-=10*lift}}
+function shootingForm(p,a,air){let m=motion(p),f=p.f;if(p.dunk||p.lay||p.flop||p.charge<0&&!(p.pose>0&&p.follow))return;let wind=p.charge>=0,t=wind?ease(p.charge/.49):1,rel=wind?0:clamp(1-p.pose/(p.follow||.32),0,1),w=wind?ease((p.charge+.018)/.12):1-ease((rel-.62)/.38),dip=wind?Math.sin(Math.PI*t):0;
+ function target(i,x,y,g=w){a[i][0]+=(x-a[i][0])*g;a[i][1]+=(y-a[i][1])*g}
+ target(1,-f*3*dip,(air?2:9)*dip-2*t);target(0,f*(5*dip+2),-24+9*dip-3*t);target(2,f*(7*dip+3),-42+8*dip-4*t);target(5,f*(16+3*dip),-19-16*t-4*(1-dip)*rel);target(6,f*(20-10*t+9*rel),-19-31*t-4*Math.sin(Math.PI*rel));target(3,-f*(9+7*rel),-13-15*t+11*rel);target(4,f*(9-22*rel),-19-24*t+18*rel);
+ target(7,-f*(8+6*dip),air?12:19);target(9,f*(8+7*dip),air?8:19);target(8,-f*(air?19:12),air?28:39);target(10,f*(air?8:13),air?25:38);
+ if(m.combo){let shift=(1-t)*m.turn;for(let i of [0,1,2]){a[i][0]+=shift*(i===1?5:12)*w;a[i][1]+=7*(1-t)*w}a[8][0]-=shift*13*w;a[4][0]-=shift*11*w;} }
+function poseTargets(p, a, h, air) {
+  let f = p.f,
+    wind = p.charge >= 0,
+    pressure = wind ? windowFor(p.i).contest : (p.pressure || 0),
+    t = wind ? clamp(p.charge / .62, 0, 1) : 0;
+  if (p.crouch) {
+    a[7][0] -= 6;
+    a[9][0] += 6
+  }
+  if (air && p.vy < -340) {
+    a[8] = [-6, 43];
+    a[10] = [7, 42];
+    a[2][1] -= 3
+  }
+  if (p.land > 0) {
+    let v = p.land * 32;
+    a[0][1] += v * .45;
+    a[7][0] -= v;
+    a[9][0] += v
+  }
+  if (wind || p.pose > 0) {
+    t = clamp(t * (1 + .32 * pressure), 0, 1);
+    let fade = pressure * (air ? 15 : 9),
+      ext = wind ? 0 : 1;
+    a[0][0] -= f * fade;
+    a[2][0] -= f * (fade + 2);
+    a[5] = [f * (17 - fade), -25 - t * 6];
+    a[6] = [f * (13 - fade + ext * 9), -34 - t * 15 - ext * 13 + pressure * 7];
+    a[3] = [-f * (9 + fade), -25 - t * 4];
+    a[4] = [f * (5 - fade - ext * 9), -33 - t * 10];
+    if (air) {
+      a[6][1] -= 6;
+      a[4][1] -= 4;
+      a[7] = [-f * 18, 10];
+      a[8] = [-f * 28, 25];
+      a[9] = [f * 17, 5];
+      a[10] = [f * 15, 22]
+    }
+  } else if (air && owner === 1 - p.i) {
+    a[5] = [f * 8, -39];
+    a[6] = [f * 10, -54]
+  }
+  if (!p.dunk) return;
+  let {
+    v,
+    phase: u
+  } = p.dunk, w = Math.sin(u * Math.PI), g = ease((u - .48) / .52), side = v.style % 2 ? -1 : 1, amp = 1 + .12 * v.style + (v.poster ? .55 : 0), angle = [-1.65 + w * 3.8, 1.8 + u * 4.7, -2.4 - w * .9, .9 + w * 1.7, -.5 - w * 2.6][v.family], reach = 31;
+  let ex = Math.cos(angle) * reach * amp,
+    ey = Math.sin(angle) * reach;
+  let rot = w * side * (.24 + .12 * v.style + (v.poster ? .55 : 0));
+  a[0] = [-f * Math.sin(rot) * 23, -Math.cos(rot) * 23];
+  a[2] = [-f * Math.sin(rot) * 42, -Math.cos(rot) * 42];
+  let sx = a[0][0],
+    sy = a[0][1];
+  a[6] = [sx + f * (ex * (1 - g) + 9 * g), sy + ey * (1 - g) - 30 * g];
+  a[5] = [(sx + a[6][0]) / 2 + f * 8, (sy + a[6][1]) / 2 + 2];
+  let twin = v.family === 2 || v.style === 4;
+  a[4] = twin ? [a[6][0] - f * 7, a[6][1] + 4] : [sx - f * (18 + 12 * w), sy + side * 20 * w];
+  a[3] = [(sx + a[4][0]) / 2 - f * 7, (sy + a[4][1]) / 2];
+  a[7] = [-f * (8 + 16 * w), 12 - 12 * w];
+  a[8] = [-f * (13 + 21 * w), 28 - 17 * w];
+  a[9] = [f * (8 + (v.family === 3 ? 17 : 8) * w), 14 - 18 * w];
+  a[10] = [f * (7 + side * 18 * w), 32 - 21 * w]
+}
+// Original crescent instrument. Locked snapshot preserves the exact needle and
+// zone geometry at release, even as the opponent moves. acc interpolates frames.
+function drawMeter(c, p) {
+  let live = p.charge >= 0,
+    m = live ? windowFor(p.i) : p.mark;
+  if (!m) return;
+  let u = live ? clamp((p.chargeStamp == null ? p.charge + Math.max(0, acc) : (performance.now() - p.chargeStamp) / 1000) / .84, 0, 1) : m.at,
+    t = live ? 0 : age - m.time,
+    pulse = !live && m.perfect ? 1 + .16 * Math.sin(Math.PI * clamp(t / .30, 0, 1)) : 1;
+  let x = clamp(p.x + (p.i ? -39 : 39), 20, 980),
+    y = clamp(p.y - 95, 12, 370);
+  c.save();
+  c.translate(x, y);
+  c.scale(pulse, pulse);
+  c.globalAlpha = live ? 1 : clamp((.65 - t) / .16, 0, 1);
+  const point = v => [7 * Math.sin(v * Math.PI), 70 * (1 - v)];
+
+  function stroke(a, b, color, width) {
+    c.beginPath();
+    for (let j = 0; j <= 14; j++) {
+      let [xx, yy] = point(a + (b - a) * j / 14);
+      if (j) c.lineTo(xx, yy);
+      else c.moveTo(xx, yy)
+    }
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.stroke()
+  }
+  c.lineCap = 'round';
+  stroke(0, 1, '#ecf3ce', 14);
+  stroke(0, 1, '#182329', 11);
+  let grad = c.createLinearGradient(0, 70, 0, 0);
+  grad.addColorStop(0, '#3c7393');
+  grad.addColorStop(.65, '#71d8eb');
+  grad.addColorStop(1, '#e7f8ff');
+  if (u > 0) stroke(0, u, grad, 5);
+  c.lineCap = 'butt';
+  stroke(m.c - m.w - GOLD, m.c + m.w + GOLD, '#ffc65d', 11);
+  c.shadowColor = '#66f477';
+  c.shadowBlur = 4;
+  stroke(m.c - m.w, m.c + m.w, '#75fa81', 11);
+  c.shadowBlur = 0;
+  let [xx, yy] = point(u);
+  line(c, [xx - 8, yy], [xx + 8, yy], ink, 3.7);
+  line(c, [xx - 8, yy], [xx + 8, yy], paper, 1.8);
+  c.restore()
+}
+
+// Input handling: one set of listeners for the cabinet's lifetime. Repeated
+// keydown is ignored. Release timing is sampled before the next render.
+function input(k, down) {
+  if (state !== 'play' || !!keys[k] === down) return;
+  keys[k] = down;
+  let i=k.startsWith('Arrow')||k==='ShiftRight'?1:0;
+  if (i && !mode) return;
+  if(down&&(k==='KeyF'||k==='ShiftRight'))pumpFake(i);
+  if (k === 'KeyS' || k === 'ArrowDown') {
+    // Use a monotonic input timestamp for the narrow release window. A human
+    // need not land on a particular 120 Hz simulation tick to hit the green.
+    let p = P[i];
+    if (down) {
+      action(i);
+      p.chargeStamp = owner === i && p.charge >= 0 ? performance.now() : null
+    } else {
+      if (p.charge >= 0 && p.chargeStamp != null) p.charge = Math.max(0, (performance.now() - p.chargeStamp) / 1000);
+      p.chargeStamp = null;
+      release(i)
+    }
+  }
+  if (down && (k === 'KeyW' || k === 'ArrowUp')) jump(i)
+}
+const valid = ['KeyF','ShiftRight','KeyA', 'KeyD', 'KeyS', 'KeyW', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+addEventListener('keydown', e => {
+  if (e.code === 'KeyR' && state === 'play' && solo()) recall();
+  if ((e.code === 'Escape' || e.code === 'KeyP' && state !== 'home') && !e.repeat) {
+    if (state === 'play') pauseGame();
+    else if (state === 'paused') resume();
+    else if (state === 'home') closeM()
+  }
+  if (valid.includes(e.code) && state === 'play') {
+    e.preventDefault();
+    if (!e.repeat) input(e.code, true)
+  }
+});
+addEventListener('keyup', e => {
+  if (valid.includes(e.code) && state === 'play') {
+    e.preventDefault();
+    input(e.code, false)
+  }
+});
+document.querySelectorAll('[data-k]').forEach(b => {
+  b.onpointerdown = e => {
+    e.preventDefault();
+    b.setPointerCapture(e.pointerId);
+    input(b.dataset.k, true)
+  };
+  b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => input(b.dataset.k, false)
+});
+addEventListener('blur', () => {
+  if (state === 'play') pauseGame()
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && state === 'play') pauseGame()
+});
+let prev = 0,
+  acc = 0;
+
+function frame(now) {
+  readPads();
+  let dt = Math.min(.09, (now - prev) / 1000);
+  prev = now;
+  if (state === 'play') {
+    acc += dt;
+    while (acc >= 1 / 120 && state === 'play') {
+      step(1 / 120);
+      acc -= 1 / 120
+    }
+    render();
+    if (now - lastSaved >= 5000) autosaveSoon();
+  } else acc = 0;
+  if (music && state !== 'paused' && (beat -= dt) <= 0) {
+    tone([130.81, 196, 261.63, 164.81, 146.83, 220, 293.66, 196][seq++ % 8], .14, 'triangle', .032, undefined, true);
+    beat = .285
+  }
+  requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame);
+// Regular-season individual performances, researched November 20, 2026.
+// StatMuse game leaderboards cross-checked against the Historical NBA Data and Player Box Scores
+// regular-season archive (Eoin A. Moore). Equal totals: newest dated performance first.
+// Turnovers follow the league's This Date in History (March 1 and November 17): shared 14.
+// FTA: the Jan 5 1964 Baltimore-Cincinnati box score lists 3 of 8, not 3 of 38.
+const HIST = {
+  "PTS": [
+    [
+      100,
+      "1962-03-02",
+      "Kiln-9"
+    ],
+    [
+      83,
+      "2026-03-10",
+      "Emberwake"
+    ],
+    [
+      81,
+      "2006-01-22",
+      "Vanta-8"
+    ],
+    [
+      78,
+      "1961-12-08",
+      "Kiln-9"
+    ],
+    [
+      73,
+      "2024-01-26",
+      "Kitecoil"
+    ]
+  ],
+  "FGM": [
+    [
+      36,
+      "1962-03-02",
+      "Kiln-9"
+    ],
+    [
+      31,
+      "1961-12-08",
+      "Kiln-9"
+    ],
+    [
+      30,
+      "1974-03-26",
+      "Tin-Atlas"
+    ],
+    [
+      30,
+      "1967-12-16",
+      "Kiln-9"
+    ],
+    [
+      29,
+      "1969-02-09",
+      "Kiln-9"
+    ]
+  ],
+  "FGA": [
+    [
+      63,
+      "1962-03-02",
+      "Kiln-9"
+    ],
+    [
+      62,
+      "1961-12-08",
+      "Kiln-9"
+    ],
+    [
+      60,
+      "1962-10-28",
+      "Kiln-9"
+    ],
+    [
+      58,
+      "1964-11-26",
+      "Kiln-9"
+    ],
+    [
+      57,
+      "1962-12-11",
+      "Kiln-9"
+    ]
+  ],
+  "3PM": [
+    [
+      14,
+      "2018-10-29",
+      "Neon-Rook"
+    ],
+    [
+      13,
+      "2023-02-26",
+      "Coilrunner"
+    ],
+    [
+      13,
+      "2019-11-23",
+      "Foxglint"
+    ],
+    [
+      13,
+      "2016-11-07",
+      "Pilot-Arc"
+    ],
+    [
+      12,
+      "2026-02-04",
+      "Crownwire"
+    ]
+  ],
+  "3PA": [
+    [
+      24,
+      "2018-10-29",
+      "Neon-Rook"
+    ],
+    [
+      23,
+      "2024-02-03",
+      "Pilot-Arc"
+    ],
+    [
+      23,
+      "2019-03-30",
+      "Copperflare"
+    ],
+    [
+      23,
+      "2019-01-03",
+      "Copperflare"
+    ],
+    [
+      22,
+      "2026-03-10",
+      "Emberwake"
+    ]
+  ],
+  "FTM": [
+    [
+      36,
+      "2026-03-10",
+      "Emberwake"
+    ],
+    [
+      28,
+      "1984-01-04",
+      "Quartzjaw"
+    ],
+    [
+      28,
+      "1962-03-02",
+      "Kiln-9"
+    ],
+    [
+      27,
+      "1983-11-25",
+      "Quartzjaw"
+    ],
+    [
+      26,
+      "2019-10-29",
+      "Halo-Press"
+    ]
+  ],
+  "FTA": [
+    [
+      43,
+      "2026-03-10",
+      "Emberwake"
+    ],
+    [
+      39,
+      "2013-03-12",
+      "Ferric-7"
+    ],
+    [
+      39,
+      "2012-01-12",
+      "Ferric-7"
+    ],
+    [
+      36,
+      "2016-01-20",
+      "Tarnish"
+    ],
+    [
+      34,
+      "2015-11-30",
+      "Ashwheel"
+    ]
+  ],
+  "REB": [
+    [
+      55,
+      "1960-11-24",
+      "Kiln-9"
+    ],
+    [
+      51,
+      "1960-02-05",
+      "Tanglebolt"
+    ],
+    [
+      49,
+      "1965-03-11",
+      "Tanglebolt"
+    ],
+    [
+      49,
+      "1957-11-16",
+      "Tanglebolt"
+    ],
+    [
+      45,
+      "1961-01-21",
+      "Kiln-9"
+    ]
+  ],
+  "AST": [
+    [
+      30,
+      "1990-12-30",
+      "Mooncatch"
+    ],
+    [
+      29,
+      "1978-02-24",
+      "Prism-Key"
+    ],
+    [
+      28,
+      "1991-01-15",
+      "Slipstream"
+    ],
+    [
+      28,
+      "1963-03-14",
+      "Cyan-Tick"
+    ],
+    [
+      28,
+      "1959-02-27",
+      "Doublespark"
+    ]
+  ],
+  "STL": [
+    [
+      11,
+      "1999-04-03",
+      "Knotwork"
+    ],
+    [
+      11,
+      "1976-12-26",
+      "Chalkwire"
+    ],
+    [
+      10,
+      "2021-03-03",
+      "Velvet-Pin"
+    ],
+    [
+      10,
+      "2018-01-20",
+      "Spur-6"
+    ],
+    [
+      10,
+      "2017-02-10",
+      "Circuit-Hush"
+    ]
+  ],
+  "BLK": [
+    [
+      17,
+      "1973-10-28",
+      "Reedlock"
+    ],
+    [
+      15,
+      "1993-11-20",
+      "Ion-Glove"
+    ],
+    [
+      15,
+      "1987-02-26",
+      "Stacktower"
+    ],
+    [
+      15,
+      "1986-01-25",
+      "Stacktower"
+    ],
+    [
+      14,
+      "1989-02-18",
+      "Slatewake"
+    ]
+  ],
+  "TOV": [
+    [
+      14,
+      "2000-11-17",
+      "Mint-Fuse"
+    ],
+    [
+      14,
+      "1978-03-01",
+      "Dialtone"
+    ],
+    [
+      13,
+      "1988-03-31",
+      "Fluxpocket"
+    ],
+    [
+      12,
+      "2023-01-04",
+      "Gearshift"
+    ],
+    [
+      12,
+      "2016-11-23",
+      "Copperflare"
+    ]
+  ],
+  "MIN": [
+    [
+      69,
+      "1989-11-09",
+      "Plume-3"
+    ],
+    [
+      68,
+      "1989-11-09",
+      "Orbitjack"
+    ],
+    [
+      64,
+      "1987-02-01",
+      "Coalwing"
+    ],
+    [
+      64,
+      "1980-01-29",
+      "Ticktock"
+    ],
+    [
+      63,
+      "2001-02-23",
+      "Polar-Nut"
+    ]
+  ]
+};
+// Association record book. Historical seeds stay immutable; only qualifying local
+// performances are saved. A match UUID + seat identifies a performance, not a name.
+const categories = {
+  PTS: 'Points',
+  FGM: 'Field goals made',
+  FGA: 'Field goals attempted',
+  '3PM': '3-pointers made',
+  '3PA': '3-pointers attempted',
+  FTM: 'Free throws made',
+  FTA: 'Free throws attempted',
+  REB: 'Rebounds',
+  AST: 'Assists',
+  STL: 'Steals',
+  BLK: 'Blocks',
+  TOV: 'Turnovers',
+  MIN: 'Minutes played'
+};
+const codes = Object.keys(categories),
+  emptyStats = () => Object.fromEntries(codes.map(k => [k, 0])),
+  fmtDate = new Intl.DateTimeFormat('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric'
+  });
+const jerseyChoices = ['00', ...Array.from({
+  length: 100
+}, (_, i) => String(i))];
+let jersey = '1';
+let names = ['JustBall', 'Guest'],
+  customSecs = 300,
+  ruleIndex = 0,
+  localRows = {},
+  matchId = '',
+  matchNames = [],
+  ledger = [],
+  high = [],
+  liveSeconds = 0,
+  reboundLive = false,
+  looseFrom = -1,
+  banner = null,
+  recordTab = 0,
+  archiveOnly = false;
+const safe = (s) => String(s).replace(/[&<>"']/g, c => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+} [c]));
+const clockText = n => `${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
+const localDay = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+function cleanName(s, i) {
+  return String(s ?? '').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, 24) || (i ? 'Guest' : 'JustBall')
+}
+
+function updateName(i, s) {
+  names[i] = cleanName(s, i);
+  autosaveSoon()
+}
+
+function chooseRule(v) {
+  ruleIndex = clamp(v | 0, 0, 2);
+  timed = ruleIndex !== 0;
+  $('customRule').hidden = ruleIndex !== 2;
+  autosaveSoon()
+}
+
+function chooseLength(v) {
+  customSecs = clamp(Math.round(v / 30) * 30, 30, 720);
+  $('durationLabel').textContent = clockText(customSecs);
+  autosaveSoon()
+}
+
+function newLedger() {
+  matchId = globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+  matchNames = names.slice();
+  ledger = [emptyStats(), emptyStats()];
+  high = [emptyStats(), emptyStats()];
+  liveSeconds = 0;
+  reboundLive = false;
+  looseFrom = -1;
+  banner = null
+}
+
+function leaders(k, archive = false) {
+  if (careerKeys.includes(k)) return careerLeaders(k, archive);
+  let base = HIST[k].map(([v, date, name]) => ({
+    v,
+    date,
+    name,
+    t: 0
+  }));
+  return base.concat(archive ? [] : localRows[k] || []).sort((a, b) => b.v - a.v || (b.t || 0) - (a.t || 0) || b.date.localeCompare(a.date)).slice(0, 5)
+}
+
+function tourRecords(){records();$('panel').querySelector('.row button').onclick=()=>tourHub()}
+function records() {
+  modal('JUST BALL ASSOCIATION RECORDS', `<div class="bookstrip mono"><span>JBA / Archive</span><span>17 categories</span></div>${select('statCat','Record category',[...Object.values(categories),...Object.values(careerLabels)],recordTab,'recordTab=+this.value;showBoard()')}<div id="bookContent"></div><details><summary>How the record book works</summary><p>The 13 single-game categories pair historical regular-season totals and dates with fictional callsigns. Five performances per single-game category; equal historical totals show the most recent dates first. Local games win ties. A player gets one entry per category per match, updated as they play. Minutes count completed minutes of live play. Assists are archive-only: in 1v1 there is no teammate to assist.</p><small>Archive checked November 20, 2026. Career callsigns and career milestone dates belong to the fictional Just Ball Association.</small></details><div class="row">${back}<button id="archiveSwitch" class="smallbtn" onclick="archiveOnly=!archiveOnly;showBoard()"></button></div>`);
+  showBoard()
+}
+
+function showBoard() {
+  if (recordTab >= codes.length) {
+    showCareer(careerKeys[recordTab - codes.length]);
+    return
+  }
+  let k = codes[recordTab],
+    rows = leaders(k, archiveOnly);
+  $('bookContent').innerHTML = `<table><caption style="text-align:left;padding-top:15px" class="mono">${archiveOnly?'Original archive':'Cabinet leaderboard'} · ${k}</caption><thead><tr><th>Rank</th><th>Callsign</th><th>${k}</th><th>Game date</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id?'own':''}"><td>${['1st','2nd','3rd','4th','5th'][i]}</td><td>${safe(r.name)}</td><td>${r.v}</td><td>${fmtDate.format(new Date(r.date+'T12:00:00'))}</td></tr>`).join('')}</tbody></table>`;
+  $('archiveSwitch').hidden = false;
+  $('archiveSwitch').textContent = archiveOnly ? 'View cabinet leaderboard' : 'View original archive'
+}
+
+function stat(i, k, n = 1) {
+  if (solo() || i < 0 || i === 1 && !mode && !touring() || !ledger[i] || n <= 0) return;
+  let v = ledger[i][k] += n;
+  if(touring()&&i===1)return;
+  if (v <= high[i][k] || v < HIST[k][4][0]) return;
+  let old = leaders(k);
+  if (v < old[4].v) return;
+  high[i][k] = v;
+  let id = matchId + ':' + i,
+    now = new Date(),
+    entry = {
+      id,
+      name: matchNames[i],
+      v,
+      date: localDay(now),
+      t: now.getTime()
+    };
+  localRows[k] = [entry, ...(localRows[k] || []).filter(r => r.id !== id)];
+  localRows[k] = leaders(k).filter(r => r.id);
+  let slot = leaders(k).findIndex(r => r.id === id) + 1;
+  // A shot can advance three categories simultaneously. Group those into one ribbon,
+  // and refresh rather than stacking notifications when another high arrives quickly.
+  if (!banner || banner.i !== i || age - banner.updated > .14) banner = {
+    i,
+    name: entry.name,
+    items: {},
+    updated: age
+  };
+  banner.items[k] = `${v} ${k} (#${slot})`;
+  banner.updated = age;
+  autosaveSoon()
+}
+
+function recordAttempt(q, confirm = false) {
+  if (solo()) return;
+  if (q.foul && !confirm || q.counted) return;
+  q.counted = true;
+  stat(q.i, q.value === 1 ? 'FTA' : 'FGA');
+  if (q.value === 3) stat(q.i, '3PA')
+}
+
+
+// Court v2: timers are expressed in simulation seconds. All limb targets go
+// through the same pose blend, Verlet integration and bone constraint solver.
+let bodyTouch=false, swatFlash=0;
+function motionState(){return {dir:0,dirAt:-9,jukeAt:-9,jukeDur:.26,turn:1,spin:false,nextJuke:0,still:0,idleMix:0,grab:0,lag:0,fakeEnd:0,nextFake:0,swatEnd:0,box:0,guard:0,readCue:-1,readAt:.32}}
+function motion(p){return p.move||(p.move=motionState())}
+function grounded(p){return p.y>=CFG.floor-41 && Math.abs(p.vy)<45 && !p.crouch}
+function jukePhase(m){return (age-m.jukeAt)/m.jukeDur}
+function driveMotion(p,input,h){
+  let m=motion(p),o=P[1-p.i],dir=Math.abs(input)>.25?Math.sign(input):0,carrier=owner===p.i&&!ft;
+  if(carrier&&grounded(p)&&!p.flop&&!p.dunk&&!p.lay&&p.charge<0&&dir&&dir===-m.dir&&age-m.dirAt<.15&&m.dir*p.vx>88&&age>=m.nextJuke){
+    m.spin=!!o&&Math.abs(o.x-p.x)<73&&Math.abs(o.y-p.y)<43;maybeBreakAnkles(p,o,m,dir);m.plant=p.pts[8].x;m.jukeDur=m.spin?.48:.56;m.jukeAt=age;m.turn=dir;m.nextJuke=age+1.22;
+    if(!o?.spill){p.msg=m.spin?'SPIN':'CROSS';p.mt=m.jukeDur;}p.green=false
+  }
+  if(dir){m.dir=dir;m.dirAt=age}
+  let quiet=!dir&&Math.abs(p.vx)<24&&grounded(p)&&!p.flop&&!p.lay&&!p.dunk&&!(p.pose>0)&&!ft;
+  // A planted stance must predate contact; slowing down during a collision does not count.
+  m.still=!dir&&Math.abs(p.vx)<23&&grounded(p)&&!p.flop&&!p.reach&&!p.lay&&!p.dunk&&m.lag<=age?Math.min(5,m.still+h):0;
+  let wantIdle=quiet&&m.still>1.8&&p.charge<0&&(!o||owner<0||Math.abs(o.x-p.x)>80)?1:0;
+  m.idleMix+=(wantIdle-m.idleMix)*(1-Math.exp(-h*(wantIdle?5:30)));
+  let guard=o&&owner===o.i&&grounded(p)&&Math.abs(o.x-p.x)<65&&!p.reach&&!p.flop&&!ft&&m.lag<=age;
+  m.guard+=((guard?1:0)-m.guard)*(1-Math.exp(-14*h));
+  const hx=hoops[1-(B.boardShooter??last)];
+  let box=owner<0&&reboundLive&&!ft&&Math.abs(hx-p.x)<110&&m.still>.16;
+  // Carry established position into the first fraction of a rebound jump.
+  m.box=clamp(m.box+h*(box?3.4:grounded(p)?-3.7:-1.65),0,1);
+  let u=jukePhase(m);if(carrier&&!p.lay&&!p.dunk){if(u>=0&&u<1)input*=m.spin?.76:u<.32?.26:u<.65?.65:1.06;else if(u>=1&&age<m.jukeAt+m.jukeDur+.23)input*=1.24}
+  if(m.lag>age)input*=.75;
+  return input
+}
+// Four authored silhouettes: outside plant, low hand-off, inside push, stride.
+// Each row is a complete shoulder/hip/head, two arms and two legs in rig order.
+const crossKeys=[
+ [[-10,-18],[-5,4],[-17,-36],[3,-17],[17,-22],[-24,-11],[-35,0],[-17,18],[-23,38],[9,19],[19,38]],
+ [[-9,-7],[0,13],[-20,-23],[8,-7],[19,4],[-19,5],[-24,17],[-17,17],[-22,39],[16,17],[23,38]],
+ [[10,-13],[2,9],[22,-28],[24,-7],[34,1],[-7,-10],[-18,-3],[-15,20],[-27,36],[17,19],[20,39]],
+ [[11,-23],[0,0],[21,-40],[22,-15],[29,-23],[-5,-13],[-20,-5],[-16,10],[-28,22],[13,18],[17,38]]];
+function crossoverPose(a,blend,u,s,p,m){const times=[.10,.36,.65,.85];let k=u<.36?0:u<.65?1:2,t=ease((u-times[k])/(times[k+1]-times[k])),w=ease(u/.13)*(1-ease((u-.85)/.15));for(let i=0;i<11;i++){let l=crossKeys[k][i],r=crossKeys[k+1][i],x=s*(l[0]+(r[0]-l[0])*t),y=l[1]+(r[1]-l[1])*t;if(i===8&&Number.isFinite(m.plant)){let lock=1-ease((u-.27)/.23);x+=(clamp((m.plant-p.x)/kits[p.k][2],-32,32)-x)*lock}blend(i,x,y,w)}}
+function maybeBreakAnkles(p,d,m,turn){if(!d||p.i!==0||mode||solo()||ft||owner!==0)return;
+ // Require a second deliberate reversal on the same possession against a
+ // moving defender, never a stationary guard or a local human opponent.
+ if(age-m.jukeAt<3.25&&m.turn===-turn&&age-m.jukeAt>1&&Math.abs(p.vx)>170&&Math.abs(d.x-p.x)<98&&d.vx*(-turn)>77&&grounded(d)&&!d.flop&&age>=(d.breakReady||0)&&rand()<.13){
+ let hard=Math.abs(p.vx)>205&&Math.abs(d.vx)>115,roll=rand(),v=hard&&roll<.045?(roll<.014&&Math.abs(d.x-p.x)<47?4:roll<.029?3:2):rand()<.5?0:1;
+ let side=v===4?(Math.sign(p.x-d.x)||-turn):v===3?turn:-turn;d.breakReady=age+24;d.spill={v,side,at:age,base:d.x,ground:null,rise:0};d.flop=6;d.vx=d.vy=d.skid=d.reach=d.crouch=0;d.charge=-1;
+ // Inject velocity into the current skeleton, not a replacement pose. Feet
+ // catch while upper-body momentum carries the shoulders past the support foot.
+ d.pts.forEach((n,i)=>{let v=i<7?(i===2?270:i===1?104:195):i===8?0:45;n.px=n.x-side*v/120;n.py=n.y+(i===10?.8:0)});notice='ANKLE BREAKER!';nt=1.1;p.msg='ANKLE BREAKER!';p.mt=.85;tone(135,.11,'triangle',.07,74)} }
+function footworkPose(p,a,blend,air){let m=motion(p),o=P[1-p.i],u=jukePhase(m),to=o?Math.sign(o.x-p.x)||p.f:p.f;
+  if(m.idleMix>.005&&!p.flop){let w=m.idleMix,breath=Math.sin(age*2.8+p.i),drib=(1-Math.abs(2*((age*1.35+p.i*.31)%1)-1))**2;a[0][0]+=2.4*w*breath;a[2][1]+=1.7*w*breath;a[1][0]-=1.6*w*breath;blend(5,p.f*(14+breath*2),-12+4*drib,w);blend(6,p.f*(21+breath*2),-19+9*drib,w);}
+  if(m.guard>.005&&!p.flop){let w=m.guard;blend(0,to*3,-20,w*.8);blend(5,to*16,-26,w);blend(6,to*28,-22,w);blend(3,-to*16,-10,w);blend(4,-to*27,-11,w);blend(7,-to*12,14,w);blend(9,to*13,15,w)}
+  if(m.box>.01&&!p.dunk&&!p.lay){let w=m.box;blend(0,-to*6,-18,w);blend(1,to*3,4,w);blend(7,-13,16,w);blend(9,13,15,w);blend(4,-24,-10,w);blend(6,24,-12,w)}
+  if(u>=0&&u<1&&owner===p.i&&p.charge<0&&!p.lay&&!p.dunk){let w=Math.sin(Math.PI*u),s=m.turn,phase=u*Math.PI*2,roll=Math.sin(phase);if(m.spin){
+      // Yaw is projected into the side view: shoulders narrow at quarter turns,
+      // hands cross in depth, one foot pivots and the outside foot sweeps around.
+      for(let i of [3,4,5,6,7,8,9,10])a[i][0]=a[i][0]*Math.cos(phase)+(i%2?4:-5)*roll;
+      a[0][0]+=s*7*roll;a[2][0]+=s*11*roll;blend(6,s*(-12+18*Math.cos(phase)),-18+5*roll,w);blend(8,-s*18,27,w);blend(9,s*17,10,w)
+    }else crossoverPose(a,blend,u,s,p,m)}
+  if(m.fakeEnd>age&&!p.dunk&&!p.lay){let w=Math.sin(Math.PI*(1-(m.fakeEnd-age)/.30));blend(0,p.f*4,-26,w);blend(5,p.f*13,-32,w);blend(6,p.f*7,-46,w);blend(4,p.f*3,-38,w)}
+  if(m.swatEnd>age){let t=clamp(1-(m.swatEnd-age)/.38,0,1),w=Math.sin(Math.PI*t),s=m.swatDir;blend(0,s*8,-22,w);blend(5,s*14,-38+26*ease(t),w);blend(6,s*(20+10*w),-52+60*ease(t),w);blend(4,-s*25,-10,w);if(m.chase){blend(0,s*13,-21,w);blend(2,s*20,-37,w);blend(6,s*31,-50+26*t,w);blend(4,-s*22,-3,w);blend(7,s*17,7,w);blend(8,s*14,26,w);blend(10,-s*25,16,w)}}
+  if(p.dunk?.putback){let t=p.dunk.phase,w=Math.sin(Math.PI*t);blend(4,p.f*6,-43,w);blend(6,p.f*10,-51,w);blend(9,p.f*14,5,w)}
+}
+function pumpFake(i){let p=P[i];if(!p||state!=='play'||owner!==i||ft||next||shot||p.dunk||p.lay||!grounded(p)||p.flop||motion(p).nextFake>age)return false;
+  let m=motion(p),o=P[1-i];m.fakeEnd=age+.30;m.nextFake=age+1.28;p.charge=-1;p.chargeStamp=null;p.layPrep=null;p.hitAge=-9;p.hitPower=0;p.mark=null;p.pose=0;p.msg='PUMP FAKE';p.mt=.38;p.green=false;
+  if(o&&Math.abs(o.x-p.x)<94&&Math.abs(o.y-p.y)<150&&(o.crouch||!grounded(o)||o.reach>.06||o.vx*Math.sign(p.x-o.x)>140)){
+    let timeToLand=(Math.sqrt(o.vy*o.vy+2*CFG.g*Math.max(0,CFG.floor-40-o.y))-o.vy)/CFG.g;
+    motion(o).lag=age+clamp(timeToLand+.30,.34,1.14);o.crouch=0;o.msg='BIT ON FAKE';o.mt=.42;o.green=false
+  }tone(235,.055,'triangle',.04,190);return true
+}
+function avoidCharge(p,o,dest){let dx=o.x-p.x,d=Math.abs(dx);return d>26&&d<110&&dx*(dest-p.x)>0&&motion(o).still>.23&&grounded(o)&&grounded(p)&&Math.abs(p.y-o.y)<45}
+function checkCharge(u,v){if(owner<0||shot||ft||solo())return false;let a=P[owner],d=P[1-owner],toward=Math.sign(d.x-a.x);if(!toward||a.vx*toward<178||a.flop||d.flop||d.reach>0||motion(d).still<.30||!grounded(d)||!grounded(a)||Math.abs(d.x-hoops[1-a.i])<29)return false;
+  a.pf=(a.pf||0)+1;stat(a.i,'TOV');inbound(d.i,'CHARGE · OFFENSIVE FOUL');nt=1.35;tone(870,.11,'sine',.07,610);return true
+}
+function defenseRead(p,o,dest){let d=p.x-o.x; // P1 drives right: meet the drive early, not underneath the shooter.
+  if(d>30&&d<159&&o.vx>153&&Math.abs(p.vx)<100&&grounded(p)&&o.charge<0&&p.x<hoops[1]-35)return p.x;
+  return dest
+}
+function readGather(p,o){let m=motion(p);if(m.readCue!==o.cueId){m.readCue=o.cueId;let trained=age<motion(o).nextFake+2&&o.move.nextFake>0;m.readAt=(trained?[.24,.31,.36][diff]:[.21,.15,.12][diff])+rand()*.13}return m.readAt}
+function attackRead(p,o,interval){if(profile()===4){if(!route){route=rand()<.87?makeRoute('relay',hoops[0]+between(39,79)):planAttack(p,o)}if(route.kind==='relay'){if(p.charge>=0||p.lay||p.dunk)return p.x;let gap=Math.abs(o.x-p.x);if(gap<48&&o.x<p.x&&p.x>hoops[0]+100)jump(1);if(Math.abs(p.x-route.x)<19||posClock.shot<1.55){action(1);p.layPrep=Math.floor(rand()*3);let sight=windowFor(1);aiAim=sight.c+(rand()-.5)*(.135+.12*sight.contest);route.launch=true;return p.x}return route.x}}
+ let dest=offense(p,o,interval);if(!route||route.launch||!avoidCharge(p,o,dest))return dest;
+  if(!posClock.front&&posClock.back<3){jump(1);return dest}if(rand()<[.40,.73,.91][diff]){route=makeRoute('pull',p.x+between(24,56));route.readOpen=true;return route.x}return dest
+}
+function cpuShotDecision(p,o){if(owner!==1||p.charge<0)return;
+  if(route?.fakeLook&&p.charge>.17&&p.charge<.36&&(o.crouch||!grounded(o)||o.vx*Math.sign(p.x-o.x)>120)&&pumpFake(1)){
+    route=makeRoute(goat()?'stepback':'pull',p.x+(goat()?39:rand()>.5?-43:37));route.readOpen=true;aiT=.15;return}
+  if(p.charge/.84>=aiAim)release(1)
+}
+function boardDestination(p,o){let x=clamp(B.x+B.vx*[.035,.095,.15][diff],22,978);if(!reboundLive)return x;let hx=hoops[1-(B.boardShooter??last)];if(Math.abs(p.x-hx)<88&&Math.abs(o.x-p.x)<82&&Math.abs(x-p.x)<65&&B.y<p.y-30&&(hx-p.x)*(o.x-p.x)<=0)return p.x;return x}
+// Relative swept-point distance for the fast ball and moving hand/arm. Using
+// the closest point along a fixed tick prevents tunnelling on fast closeouts.
+function swept(ax,ay,bx,by){let dx=bx-ax,dy=by-ay,t=clamp(-(ax*dx+ay*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(ax+t*dx,ay+t*dy)}
+function jointGap(a,b){return swept(a.px-b.px,a.py-b.py,a.x-b.x,a.y-b.y)}
+function pointSeg(x,y,a,b){let dx=b.x-a.x,dy=b.y-a.y,t=clamp(((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(x-a.x-t*dx,y-a.y-t*dy)}
+function sampleContact(i){let a=P[i],d=P[1-i];if(!d||a.flop||d.flop||Math.abs(a.x-d.x)>68||Math.abs(a.y-d.y)>85)return 0;
+  const dir=Math.sign(a.x-d.x),inward=d.vx*dir,reach=d.reach>.03,landing=d.vy>130&&!grounded(d),air=!grounded(d);
+  // Vertical defense and an established legal guarding position aren't fouls.
+  if(!reach&&(!air||inward<92))return 0;
+  if(reach&&inward<32&&Math.min(...[4,6].map(j=>Math.hypot(d.pts[j].x-B.x,d.pts[j].y-B.y)))<13)return 0;
+  let armGap=999;for(let j of [4,6]){let n=d.pts[j];for(let k of [5,6])armGap=Math.min(armGap,jointGap(n,a.pts[k]));armGap=Math.min(armGap,pointSeg(n.x,n.y,a.pts[5],a.pts[6]))}
+  let bodyGap=Math.min(jointGap(a.pts[0],d.pts[0]),jointGap(a.pts[0],d.pts[2]));let limb=clamp((15-armGap)/12,0,1),body=clamp((25-bodyGap)/14,0,1);
+  let severity=Math.max(limb*(.26+(reach?.45:0)+clamp(inward/490,0,.42)+(landing?.14:0)),body*(.12+clamp(inward/300,0,.70)+(air?.18:0)));
+  if(severity>.24){a.hitPower=age-(a.hitAge??-2)<.12?Math.max(a.hitPower||0,severity):severity;a.hitAge=age}return severity
+}
+// Gather and first 105ms of follow-through are one decision window. For a
+// close shot delay FGA bookkeeping until a shooting foul is ruled out; never
+// undo a published record. A clean block doesn't become a foul on the rebound.
+function settleWhistle(q){if(!q||q.whistleDone)return;q.whistleDone=true;
+  if(!solo()&&!ft&&!q.putback&&!q.counted&&!q.foul&&q.blockBy==null&&age>=(P[1-q.i].whistleAfter||0)&&q.contactPower>.7){let v=q.contactPower;q.foul=v>=.94||rand()<(v-.68)*.8;if(q.foul){P[1-q.i].pf=(P[1-q.i].pf||0)+1;P[1-q.i].whistleAfter=age+19}}
+  recordAttempt(q)
+}
+function swatBall(p,ox,oy){if(!shot||ft||p.i===shot.i||shot.metRim||shot.foul||shot.blockBy!=null||age-(shot.releaseTime??-9)<.045||B.vy>=-12||p.flop||motion(p).lag>age)return false;
+  let cpuCover=touring();if(cpuCover&&(grounded(p)||age-shot.releaseTime<.09))return false;
+  for(let j of [4,6]){let n=p.pts[j];if(n.y>p.y-(cpuCover?30:21)||swept(ox-n.px,oy-n.py,B.x-n.x,B.y-n.y)>(cpuCover?11:16))continue;
+    // Resolve pre-existing illegal body contact before crediting a clean swat.
+    settleWhistle(shot);if(shot.foul)return false;shot.blockBy=p.i;let dir=p.i?-1:1;
+    B.vx=dir*clamp(190+Math.abs(B.vx)*.38,190,430)+p.vx*.18;B.vy=clamp(125+Math.abs(B.vy)*.42,130,340);B.spin=dir*14;B.ghost=.085;B.carom=true;
+    let m=motion(p);let chaseDir=shot.i?-1:1;m.chase=(p.vx*chaseDir>65||motion(p).pursuit>age)&&(P[shot.i].x-p.x)*chaseDir>=-6&&!grounded(p);m.swatEnd=age+.38;m.swatDir=m.chase?chaseDir:dir;swatFlash=.14;notice=m.chase?'CHASE-DOWN BLOCK!':'REJECTION!';nt=.66;tone(180,.10,'triangle',.09,65);return true
+  }return false
+}
+function boardReach(p,ox,oy){let m=motion(p);if(p.flop||p.lay&&!p.lay.sent||p.dunk||p.reach>.25)return null;let hands=Infinity;
+  for(let j of [4,6]){let n=p.pts[j];hands=Math.min(hands,swept(ox-n.px,oy-n.py,B.x-n.x,B.y-n.y))}
+  let core=Math.hypot(B.x-p.x,B.y-(p.y-22)),intent=m.grab>=age,dx=Math.abs(B.x-p.x),low=B.y>CFG.floor-25&&grounded(p),box=m.box,air=!grounded(p),speed=Math.hypot(B.vx-p.vx,B.vy-p.vy);
+  let reach=23+(intent?12:0)+(air?5:0)+box*5-clamp((speed-330)/65,0,7);
+  if(hands>(low?22:Math.min(21,reach)))return null;
+  let o=P[1-p.i],hx=hoops[1-(B.boardShooter??last)],inside=o&&(hx-p.x)*(o.x-p.x)<=0;
+  return {i:p.i,weight:Math.max(.1,1.15+clamp(1-hands/reach,0,1)*1.9+(intent?.65:0)+(air?.32:0)+box*(inside?3.3:1.1))}
+}
+function reboundAvailable(){if(!shot)return true;if(shot.foul&&shot.blockBy!=null)return false;let hx=hoops[1-shot.i];
+  // No magnetic grabs of a shot still on its way in. A real rim/backboard
+  // carom, a blocked ball, or a descending shot outside the cylinder is live.
+  if(Math.abs(B.x-hx)<25&&B.y<CFG.rim+7&&B.vy>=0)return false;
+  return B.carom||shot.blockBy!=null||B.vy>0&&(B.y>=CFG.rim+9||Math.abs(B.x-hx)>56&&B.y>CFG.rim-10)
+}
+function secureBoard(i){const p=P[i],isBoard=reboundLive,shooter=B.boardShooter??shot?.i??last,hx=hoops[1-i];
+  const put=isBoard&&shooter===i&&!ft&&!p.flop&&p.y<CFG.floor-107&&Math.abs(B.x-hx)<39&&Math.abs(p.x-hx)<55&&B.y<CFG.rim+18;
+  if(miss())return;recoverBall(i);owner=last=i;p.cool=.28;p.charge=-1;p.layPrep=null;p.chargeStamp=null;B.carom=false;B.boardShooter=null;hold();
+  if(put){shot={i,x:p.x,value:2,foul:false,whistleDone:true,releaseTime:age};recordAttempt(shot);B.boardShooter=i;reboundLive=true;beginDunk(p,hx,true);notice='PUTBACK!';nt=.48}
+  else if(isBoard){notice=shooter===i?'OFFENSIVE BOARD':'DEFENSIVE BOARD';nt=.42}
+}
+function resolveLoose(ox,oy){if(owner>=0||next||ft)return;
+  for(let p of P)if(swatBall(p,ox,oy))return;
+  if(B.ghost>0)return;
+  if(reboundAvailable()){
+    // Collect ALL eligible players before resolving: no player-one iteration
+    // advantage. Position only helps within actual reach, not across the paint.
+    let a=boardReach(P[0],ox,oy),b=P[1]?boardReach(P[1],ox,oy):null;
+    if(a||b){secureBoard(!a?b.i:!b?a.i:rand()*(a.weight+b.weight)<a.weight?a.i:b.i);return}
+  }
+  // A moving ball striking a planted shoe is incidental. A foot actively
+  // sweeping into a low live loose ball while its player drives at it is not.
+  if(!solo()&&B.y>CFG.floor-33&&(!shot||B.carom)&&!ft){for(let p of P){if(p.flop||p.spill||!grounded(p)||Math.abs(p.vx)<118||Math.abs(B.x-p.x)>43)continue;for(let j of [8,10]){let n=p.pts[j],dir=Math.sign(p.vx),foot=(n.x-n.px)*120;if((B.x-p.x)*dir<6||foot*dir<145||(foot-B.vx)*dir<105||swept(ox-n.px,oy-n.py,B.x-n.x,B.y-n.y)>12)continue;if(miss())return;stat(p.i,'TOV');inbound(1-p.i,'KICKBALL · TURNOVER');nt=1.2;return}}}
+  // Bodies and feet can deflect without magically collecting a ball.
+  for(let p of P)for(let j of [2,6,4,0,1,8,10]){let n=p.pts[j],dx=B.x-n.x,dy=B.y-n.y,r=j===2?22:15,d=Math.hypot(dx,dy);if(d>=r){let sx=ox-n.px,sy=oy-n.py,vx=dx-sx,vy=dy-sy,t=clamp(-(sx*vx+sy*vy)/(vx*vx+vy*vy||1),0,1);if(Math.hypot(sx+t*vx,sy+t*vy)>=r)continue;dx=sx+t*vx;dy=sy+t*vy;d=Math.hypot(dx,dy)}if(d<.001)continue;B.x=n.x+dx*r/d;B.y=n.y+dy*r/d;let dot=(B.vx-clamp((n.x-n.px)*120,-550,550))*dx/d+(B.vy-clamp((n.y-n.py)*120,-600,600))*dy/d;if(dot<0){let e=j===2?.49:j===8||j===10?.40:.24;B.vx-=(1+e)*dot*dx/d;B.vy-=(1+e)*dot*dy/d;B.spin=clamp(B.spin+(B.vx-p.vx)*.009,-20,20)}break}
+}
+
+function recoverBall(i) {
+  if (reboundLive || looseFrom !== i || posClock.team !== i) newPossession(i);
+  if(reboundLive&&!solo()){stat(i,'REB');let k=i===(B.boardShooter??last)?'orb':'drb';P[i][k]=(P[i][k]||0)+1}
+  if (looseFrom >= 0 && i !== looseFrom) {
+    stat(looseFrom, 'TOV');
+    stat(i, 'STL')
+  }
+  reboundLive = false;
+  looseFrom = -1
+}
+
+function ledgerHTML() {
+  return ledger.slice(0, mode ? 2 : 1).map((row, i) => `<details><summary><b>${safe(matchNames[i])}</b> · Match statistics</summary><div class="ledger">${codes.map(k=>`<span title="${categories[k]}">${k} <b>${row[k]}</b></span>`).join('')}<span>ORB <b>${P[i].orb||0}</b></span><span>DRB <b>${P[i].drb||0}</b></span><span>PF <b>${P[i].pf||0}</b></span></div></details>`).join('')
+}
+
+function recordBannerHTML() {
+  return banner ? `<p class="recordNote">JBA RECORD BOOK · ${safe(banner.name)}<br>${safe(Object.values(banner.items).join(' · '))}</p>` : ''
+}
+
+function drawRecordBanner(c) {
+  if (!banner || age - banner.updated > 2.7) return;
+  c.save();
+  c.textAlign = 'center';
+  c.globalAlpha = Math.min(1, (2.7 - age + banner.updated) * 4);
+  rect(c, 205, 56, 590, 48, ink);
+  rect(c, 205, 56, 6, 48, lime);
+  txt(c, 'JBA TOP FIVE  /  ' + banner.name, 500, 76, 18, lime);
+  txt(c, Object.values(banner.items).join('   ·   '), 500, 96, 16, paper);
+  c.restore()
+}
+// Versioned IndexedDB snapshot, written on changes and every five seconds in play.
+// Emergency localStorage checkpoint on pagehide; restricted storage never blocks play.
+const SAVE_KEY = 'justball.cabinet.v1';
+let db = null,
+  ready = false,
+  pendingMatch = null,
+  saveTimer = 0,
+  lastSaved = 0,
+  storageMode = 'session';
+const structuredCopy = x => typeof structuredClone === 'function' ? structuredClone(x) : JSON.parse(JSON.stringify(x));
+
+function checkpoint() {
+  return {
+    bodyTouch, posClock,
+    route,
+    recentPlans,
+    matchId,
+    matchNames,
+    ledger,
+    high,
+    liveSeconds,
+    reboundLive,
+    looseFrom,
+    banner,
+    ruleIndex,
+    customSecs,
+    mode,
+    diff,
+    timed,
+    seconds: CFG.seconds,
+    age,
+    clock,
+    owner,
+    last,
+    P,
+    B,
+    scores,
+    notice,
+    nt,
+    next,
+    shot,
+    ft,
+    queued,
+    resumeSide,
+    foulReady,
+    aiAim,
+    aiDir,
+    aiT
+  }
+}
+
+function restoreMatch(m) {
+  ({
+    matchId,
+    matchNames,
+    ledger,
+    high,
+    liveSeconds,
+    reboundLive,
+    looseFrom,
+    banner,
+    ruleIndex,
+    customSecs,
+    mode,
+    diff,
+    timed,
+    age,
+    clock,
+    owner,
+    last,
+    P,
+    B,
+    scores,
+    notice,
+    nt,
+    next,
+    shot,
+    ft,
+    queued,
+    resumeSide,
+    foulReady,
+    aiAim,
+    aiDir,
+    aiT
+  } = structuredCopy(m));
+  // Old checkpoints have no possession clock or offensive plan.
+  const team = owner >= 0 ? owner : last,
+    protectedUntil = P[team].protectedUntil;
+  newPossession(team);
+  P[team].protectedUntil = protectedUntil ?? age;
+  if (m.posClock?.team === team && Number.isFinite(m.posClock.back + m.posClock.shot)) posClock = {
+    ...m.posClock
+  };
+  route = m.route ? structuredCopy(m.route) : null;
+  recentPlans = (m.recentPlans || []).slice(-2);
+  aiT = m.aiT || 0;
+  bodyTouch=!!m.bodyTouch;swatFlash=0;P.forEach(p=>motion(p));
+  CFG.seconds = m.seconds;
+  P.forEach(p => {
+    if (!p.i || mode) {
+      p.charge = -1;
+      p.chargeStamp = null
+    }
+  });
+  keys = {}
+}
+
+function validMatch(m) {
+  return m && typeof m.matchId === 'string' && m.P?.length === 2 && m.P.every(p => p.pts?.length === 11 && p.pts.every(q => Number.isFinite(q.x + q.y))) && Number.isFinite(m.B?.x + m.B?.y + m.age + m.clock) && m.scores?.length === 2 && [m.ledger, m.high].every(a => a?.length === 2 && a.every(row => codes.every(k => Number.isFinite(row[k])))) && m.matchNames?.length === 2
+}
+
+function packed() {
+  return {
+    v: 1,
+    when: Date.now(),playedMs:totalPlayed(),
+    settings: {
+      names,
+      jersey,
+      customSecs:outside?.customSecs??customSecs,
+      ruleIndex:outside?.ruleIndex??ruleIndex,
+      mode: kind === 'match' ? mode : normalMode,
+      diff:outside?.diff??diff,
+      kit,
+      sfx,
+      music
+    },
+    league,trophies,tourGame:touring()&&(state==='play'||state==='paused')?checkpoint():tourGame,
+    localRows,
+    career,
+    series,
+    seriesGame: goat() && (state === 'play' || state === 'paused') ? checkpoint() : seriesGame,
+    game: kind === 'match' && (state === 'play' || state === 'paused') ? checkpoint() : pendingMatch
+  }
+}
+
+function applySave(d) {
+  if (d?.v !== 1) return;
+  playedMs+=Number.isFinite(d.playedMs)?Math.max(0,d.playedMs):0;
+  let o=d.settings||{};league=d.league?.roster?.length===16&&d.league?.schedule?.length===82?d.league:null;trophies=Array.isArray(d.trophies)?d.trophies:[];tourGame=league&&validMatch(d.tourGame)?d.tourGame:null;if(league)paceSchedule(league,league.log.length+(tourGame?1:0));
+  career = Array.isArray(d.career) ? d.career : [];
+  series = d.series?.w?.length === 2 ? d.series : null;
+  seriesGame = series && validMatch(d.seriesGame) ? d.seriesGame : null;
+  jersey = jerseyChoices.includes(o.jersey) ? o.jersey : '1';
+  names = [0, 1].map(i => cleanName(o.names?.[i], i));
+  customSecs = clamp(Math.round((Number(o.customSecs) || 300) / 30) * 30, 30, 720);
+  ruleIndex = clamp(o.ruleIndex | 0, 0, 2);
+  mode = +!!o.mode;
+  diff = clamp(o.diff ?? 1, 0, 2) | 0;
+  kit = clamp(o.kit | 0, 0, kits.length - 1);
+  sfx = o.sfx !== false;
+  music = o.music === true;
+  timed = ruleIndex !== 0;
+  for (let k of codes) {
+    localRows[k] = (Array.isArray(d.localRows?.[k]) ? d.localRows[k] : []).filter(r => r && typeof r.id === 'string' && typeof r.name === 'string' && Number.isInteger(r.v) && r.v > 0 && /^\d{4}-\d\d-\d\d$/.test(r.date) && Number.isFinite(Date.parse(r.date))).slice(0, 5)
+  }
+  pendingMatch = validMatch(d.game) ? d.game : null
+}
+
+function storageLabel(m) {
+  storageMode = m;
+  $('saveState').textContent = m === 'session' ? 'SESSION ONLY · STORAGE UNAVAILABLE' : 'AUTOSAVE · THIS BROWSER'
+}
+
+function fallbackSave(d) {
+  if (wiping) return;
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(d));
+    storageLabel('local')
+  } catch {
+    storageLabel('session')
+  }
+}
+
+function saveNow(emergency = false) {
+  if (wiping) return;
+  if (!ready) return;
+  clearTimeout(saveTimer);
+  saveTimer = 0;
+  lastSaved = performance.now();
+  let d = packed();
+  if (emergency || !db) {
+    fallbackSave(d);
+    if (!db) return
+  }
+  try {
+    let tx = db.transaction('saves', 'readwrite');
+    tx.objectStore('saves').put(d, 'cabinet');
+    tx.onerror = e => {
+      e.preventDefault()
+    };
+    tx.onabort = () => fallbackSave(packed());
+    tx.oncomplete = () => storageLabel('indexed')
+  } catch {
+    fallbackSave(d)
+  }
+}
+
+function autosaveSoon() {
+  if (!ready || saveTimer || wiping) return;
+  saveTimer = setTimeout(saveNow, 35)
+}
+async function loadCabinet() {
+  let backup = null;
+  try {
+    backup = JSON.parse(localStorage.getItem(SAVE_KEY))
+  } catch {};
+  let stored = null;
+  try {
+    db = await new Promise((ok, no) => {
+      let q = indexedDB.open(SAVE_KEY, 1);
+      q.onupgradeneeded = () => q.result.createObjectStore('saves');
+      q.onsuccess = () => ok(q.result);
+      q.onerror = q.onblocked = () => no()
+    });
+    stored = await new Promise((ok, no) => {
+      let q = db.transaction('saves').objectStore('saves').get('cabinet');
+      q.onsuccess = () => ok(q.result);
+      q.onerror = no
+    });
+    db.onversionchange = () => {
+      db.close();
+      db = null
+    };
+    storageLabel('indexed')
+  } catch {
+    db = null;
+    try {
+      localStorage.setItem(SAVE_KEY + '.probe', '1');
+      localStorage.removeItem(SAVE_KEY + '.probe');
+      storageLabel('local')
+    } catch {
+      storageLabel('session')
+    }
+  }
+  try {
+    applySave(backup?.v === 1 && (!stored || backup.when >= stored.when) ? backup : stored)
+  } finally {
+    ready = true;
+    $('home').inert = false;
+    $('hero').inert = false
+  }
+}
+$('panel').addEventListener('change', autosaveSoon);
+addEventListener('pagehide', () => saveNow(true));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) saveNow(true)
+});
+$('home').inert = $('hero').inert = true;
+// Defensive reach: proximity alone is not a steal. Check the exposed side, actual
+// glove-to-ball distance and the handler's gather, with the same costs for both seats.
+function swipeQuality(i) {
+  if (owner !== 1 - i || ft || age < (P[owner].protectedUntil || 0)) return 0;
+  let a = P[i],
+    b = P[owner],
+    gap = Math.abs(a.x - b.x),
+    hand = Math.min(...[4, 6].map(j => Math.hypot(a.pts[j].x - B.x, a.pts[j].y - B.y)));
+  if(motion(b).spin&&jukePhase(motion(b))>0&&jukePhase(motion(b))<.91)return 0;
+  if (gap > 39 || hand > 24 || Math.abs(a.y - b.y) > 34 || b.dunk || b.lay || b.charge > .25) return 0;
+  let side = (a.x - b.x) * (B.x - b.x) > 0;
+  return (side ? 1 : .08) * clamp(1 - hand / 48, 0, 1) * (Math.abs(b.vx) > 125 ? 1 : .68)
+}
+
+function trySwipe(i) {
+  const p = P[i];
+  if(p.cool>0||p.reach>0||age<(p.swipeReady||0))return;
+  const quality = swipeQuality(i);
+  p.cool=3.25;p.swipeReady=age+3.25;
+  p.reach = .48;
+  p.swipeDir = Math.sign(B.x - p.x) || p.f;
+  if (quality < .43 || rand() > .018 + .095 * quality) {
+    p.msg = 'REACH';
+    p.mt = .31;
+    p.green = false;
+    return
+  }
+  stat(i, 'STL');
+  stat(owner, 'TOV');
+  P[owner].charge = -1;
+  P[owner].layPrep = null;
+  newPossession(i);
+  owner = last = i;
+  p.cool = .7;
+  p.reach = 0;
+  notice = 'CLEAN STRIP';
+  nt = .65;
+  hold()
+}
+
+function heatResult(i, made) {
+  let p = P[i];
+  if (made) {
+    p.streak = (p.streak || 0) + 1;
+    if (!p.hot && p.streak >= 5) {
+      p.hot = true;
+      p.heatMiss = 0;
+      return true
+    }
+  } else {
+    p.streak = 0;
+    if (p.hot && ++p.heatMiss >= 3) {
+      p.hot = false;
+      p.heatMiss = 0
+    }
+  }
+  return false
+}
+
+function updateTrail(h) {
+  for (let e of trail) {
+    e.life -= h;
+    e.x += e.v * h;
+    e.y -= 27 * h
+  }
+  trail = trail.filter(e => e.life > 0);
+  trailTick -= h;
+  if (owner >= 0 && P[owner].hot && trailTick <= 0) {
+    trailTick = .025;
+    trail.push({
+      x: B.x,
+      y: B.y,
+      v: -P[owner].vx * .06,
+      life: .34
+    })
+  }
+}
+
+function drawTrail(c) {
+  c.save();
+  for (let e of trail) {
+    let f = e.life / .34;
+    c.globalAlpha = .58 * f;
+    circ(c, e.x, e.y, 3 + 5 * f, f > .5 ? '#ff9437' : '#6a6561')
+  }
+  c.restore()
+}
+
+function drawHeat(c, p) {
+  c.save();
+  // Backlit flame silhouettes are painted behind the torso, never over the meter.
+  for (let i = 0; i < 3; i++) {
+    let sway = Math.sin(age * 9 + i * 2.1) * 3,
+      x = p.x + (i - 1) * 10,
+      y = p.y + 15,
+      h = 16 + 4 * Math.sin(age * 13 + i);
+    c.beginPath();
+    c.moveTo(x - 4, y);
+    c.quadraticCurveTo(x - 7, y - 6, x + sway, y - h);
+    c.quadraticCurveTo(x + 1, y - 6, x + 4, y - 8);
+    c.quadraticCurveTo(x + 7, y + 2, x - 4, y);
+    c.fillStyle = i === 1 ? '#ffbd4d' : '#ed743a';
+    c.globalAlpha = .60;
+    c.fill()
+  }
+  for (let j = 0; j < 8; j++) {
+    let t = (age * 1.8 + j * .137) % 1,
+      x = p.x + Math.sin(j * 8.3 + age * 2) * 18 - p.vx * .025 * t,
+      y = p.y + 22 - 55 * t;
+    c.globalAlpha = .55 * (1 - t);
+    circ(c, x, y, 3 + (1 - t) * 4, t > .64 ? '#74716d' : j % 2 ? '#ff6933' : '#ffbc39')
+  }
+  c.restore()
+}
+
+function specialPose(p, a, air) {
+  let f = p.f;
+  const blend = (i, x, y, w) => {
+    a[i][0] += (x - a[i][0]) * w;
+    a[i][1] += (y - a[i][1]) * w
+  };
+  footworkPose(p,a,blend,air);
+  if (p.reach > 0) {
+    let w = Math.sin(Math.PI * (1 - p.reach / .48));
+    blend(6, p.swipeDir * 32, -23, w);
+    blend(5, p.swipeDir * 16, -25, w)
+  }
+  if ((p.charge >= 0 || p.pose > 0) && !solo() && !p.dunk) {
+    let q = p.charge >= 0 ? windowFor(p.i).contest : p.pressure || 0,
+      load = p.charge >= 0 ? ease(p.charge / .35) : 1;
+    let w = load * q;
+    // Cradle across the chest until the guide arm clears the defender. As the
+    // elbow opens, the opposite knee lifts and the trailing foot counterweights it.
+    let releasePhase = p.charge >= 0 ? ease((p.charge / .84 - .52) / .20) : 1 - ease((.25 - p.pose) / .25) * .18;
+    a[1][0] += f * w * 5;
+    a[1][1] += w * (1 - releasePhase) * 5;
+    a[6][0] -= f * w * (1 - releasePhase) * 8;
+    a[4][1] -= w * 4;
+    if (!air) {
+      a[7][0] -= f * w * 6;
+      a[9][0] += f * w * 5
+    }
+    // shoulder retracts, guide elbow shields, opposite leg counterbalances.
+    a[0][0] -= f * 8 * w;
+    a[2][0] -= f * 13 * w;
+    blend(3, -f * 23, -25, w);
+    blend(4, -f * 4, -38, w);
+    blend(5, f * (9 - 14 * q), -36, w);
+    blend(6, f * (7 - 14 * q), p.charge >= 0 ? -48 : -55, w);
+    if (air) {
+      a[9][0] += f * 12 * w;
+      a[10][0] += f * 17 * w
+    }
+  }
+  if (!p.dunk && (p.lay || p.charge >= 0 && p.layPrep != null)) {
+    let l = p.lay,
+      u = l ? ease(l.u / .74) : 0,
+      k = l ? l.style : p.layPrep,
+      fade = l ? 1 - ease((l.u - .74) / .26) : ease(p.charge / .16),
+      side = k === 1 ? -1 : 1;
+    blend(0, f * (4 + 4 * u), -22, fade);
+    blend(9, f * 19, 4, fade);
+    blend(10, f * 15, 20, fade);
+    blend(8, -f * 16, 32, fade);
+    blend(5, f * side * (17 - 5 * u), -13 - 23 * u, fade);
+    blend(6, f * side * (8 + (k === 2 ? 18 : 6) * u), -17 - (k === 2 ? 31 : 37) * u, fade);
+    blend(4, -f * (8 + 16 * u), -16 - 9 * u, fade)
+  }
+  if (p.flop > 0 && !p.spill) {
+    let t = clamp(1 - p.flop / (p.fallTime || .65), 0, 1),
+      fall = ease(t / .32) * (1 - ease((t - .60) / .40)),
+      s = p.fallSide || p.f,
+      ang = s * fall * 1.28;
+    blend(4, -s * 27, 5, fall);
+    blend(6, s * 28, 8, fall);
+    blend(7, -s * 15, 9, fall);
+    blend(10, s * 19, 29, fall);
+    for (let n of a) {
+      let x = n[0],
+        y = n[1];
+      n[0] = x * Math.cos(ang) - y * Math.sin(ang);
+      n[1] = x * Math.sin(ang) + y * Math.cos(ang) + fall * 21
+    }
+  }
+}
+
+function startGym() {
+  start(false, 'practice')
+}
+
+function recall() {
+  if(solo()){B.boardShooter=null;B.carom=false}
+  if (!solo()) return;
+  shot = ft = queued = null;
+  next = 0;
+  P[0].charge = -1;
+  P[0].lay = P[0].dunk = null;
+  owner = last = 0;
+  reboundLive = false;
+  P[0].cool = .2;
+  hold();
+  notice = 'BALL RETURN';
+  nt = .6
+}
+// Series outcome is immutable once either side clinches. Optional games after
+// losing the title consume remaining fixtures without changing the official score.
+function freshSeries() {
+  return {
+    w: [0, 0],
+    played: 0,
+    champ: null
+  }
+}
+
+function seriesTitle() {
+  return series.played === 0 ? 'THE GOAT · BEST OF 7' : series.w[0] === 3 && series.w[1] === 3 ? 'GAME 7 · WIN OR GO HOME' : series.champ !== null ? 'EXHIBITION · GAME ' + (series.played + 1) : 'THE GOAT · GAME ' + (series.played + 1)
+}
+
+function goatLobby() {
+  if (!series) series = freshSeries();
+  let done = series.played >= 7 || series.champ === 0;
+  modal(done ? (series.champ === 0 ? 'SERIES WON' : 'SERIES COMPLETE') : seriesTitle(), `<p class="seriesline">YOU ${series.w[0]} : ${series.w[1]} AK-47</p><p>First to 11 each game. Four wins take the series. Crowding AK-47’s pull-up is worth more than chasing a steal.</p>${series.champ===1?'<p>AK-47 has clinched. Remaining games are optional exhibitions.</p>':''}<div class="row">${back}<button class="primary" onclick="${done?'newSeries()':seriesGame?"start(true,'goat')":"start(false,'goat')"}">${done?'New series':seriesGame?'Resume game':'Play game '+(series.played+1)} ▶</button></div>`)
+}
+
+function newSeries() {
+  series = freshSeries();
+  seriesGame = null;
+  autosaveSoon();
+  goatLobby()
+}
+
+// Tournament office. One schedule day = eight disjoint pairings. All CPU results
+// are committed with the human final, never from a timer or on opening a tab.
+let league=null,tourGame=null,trophies=[],outside=null;
+const touring=()=>kind==='tour',legacy=['Emberwake','Coilrunner','Echo Hinge','Copper Relay','Cinder Loop'],scouts=['Reads space early; balances pull-ups with attacks.','Fast decisions and a dangerous perimeter jumper.','Patient counters and sharp step-backs.','Elite interior finisher. Expect reverses and changing gather angles.','Veteran midrange scorer. Less explosive, still precise.'];
+function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+// Reorder whole matchdays, not individual pairs: each of the 16 entrants
+// still plays exactly once per date. Never move results or a live checkpoint.
+function paceSchedule(L,locked=0){if(!L||L.pace===2)return;L.pace=2;if(L.phase!=='season')return;
+ let used=L.schedule.slice(0,locked),pool=L.schedule.slice(locked),last=Array(16).fill(-25),lastStar=-25;
+ used.forEach((d,i)=>{let id=d[0][1];last[id]=i;if(id<=5)lastStar=i});
+ for(let i=locked;i<82;i++){let remain=pool.length,starCount=pool.filter(d=>d[0][1]<=5).length;
+ let want=i<30?[9,18,27].includes(i):i-lastStar>=2&&starCount>0&&(i-lastStar>=3||starCount*2>=remain-1);
+ let weights=new Map();for(let d of pool){let id=d[0][1];if(weights.has(id))continue;let star=id<=5,gap=i-last[id];weights.set(id,(star===want?120:0)-(id===4&&i<30?1000:0)-(gap<5?160:0)+Math.min(25,gap)*.8+pool.filter(q=>q[0][1]===id).length*1.6+rand()*14)}
+ let best=pool.reduce((a,d)=>weights.get(d[0][1])>weights.get(a[0][1])?d:a);pool.splice(pool.indexOf(best),1);used.push(best);last[best[0][1]]=i;if(best[0][1]<=5)lastStar=i}
+ L.schedule=used}
+function launchLeague(){let ns=[names[0],...legacy],a=shuffle(['Velvet','Flint','Prism','Slate','Solar','Neon','Brass','Iris','Frost','Mica']),b=shuffle(['Pacer','Switchback','Beacon','Quarry','Latch','Quill','Drift','Tread','Spur','March']);a.forEach((x,i)=>ns.push(x+' '+b[i]));let schedule=[];
+ while(schedule.length<82){let ring=[0,...shuffle(Array.from({length:15},(_,i)=>i+1))],batch=[];for(let j=0;j<15;j++){batch.push(ring.slice(0,8).map((x,i)=>[x,ring[15-i]]));ring.splice(1,0,ring.pop())}schedule.push(...shuffle(batch))}
+ league={roster:ns.map((n,i)=>({n,w:0,l:0,pw:0,pg:0,skill:i===4?.90:i&&i<6?.62:between(.14,.57),s:emptyStats(),p:emptyStats()})),schedule:schedule.slice(0,82),log:[],rounds:[],phase:'season',floor:false,day:0};paceSchedule(league);tourGame=null;saveNow();tourHub()}
+function ranks(){return league.roster.map((_,i)=>i).sort((a,b)=>{let x=league.roster[a],y=league.roster[b];return y.w-x.w||y.s.PTS-x.s.PTS||a-b})}
+function seeds(){let ids=ranks();if(league.floor&&ids.indexOf(0)>8){ids.splice(ids.indexOf(0),1);ids.splice(8,0,0)}return ids}
+function seriesGameResult(s,side,goal){s.played++;if(s.champ===null&&++s.w[side]>=goal)s.champ=side}
+function tourPair(){return league?.rounds.at(-1)?.find(s=>s.ids.includes(0)&&s.champ===null)}
+function tourOpp(){if(!league)return 1;if(league.phase==='season')return league.schedule[league.log.length]?.[0][1]??1;return tourPair()?.ids.find(i=>i!==0)??1}
+function profile(){return touring()?tourOpp():-1}
+function tag(i){return i>0&&i<=5?' <small class="legacy">LEGACY</small>':''}
+function label(i){return safe(league.roster[i].n)}
+function gameDate(day){return new Date(Date.UTC(2026,10,20+Math.floor(day*2.1),21)).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'})+' · 9:00 PM'}
+function addBox(id,z,win,post){let r=league.roster[id],sum=post?r.p:r.s;for(let k of codes)sum[k]+=z[k]||0;if(post){r.pg++;r.pw+=+win}else{r.w+=+win;r.l+=+!win}}
+function simBox(id){let r=league.roster[id],z=emptyStats(),ri=(n)=>Math.floor(rand()*n),shots=9+ri(7),three=id===4?ri(3):2+ri(5);for(let j=0;j<shots;j++){let arc=j<three,hit=rand()<(arc?.21:.36)+.25*r.skill;z.FGA++;if(arc)z['3PA']++;if(hit){z.FGM++;z.PTS+=arc?3:2;if(arc)z['3PM']++}}z.FTA=ri(5);for(let j=0;j<z.FTA;j++)if(rand()<.76)z.FTM++;z.PTS+=z.FTM;z.MIN=6;z.STL=ri(4);z.TOV=ri(5);z.BLK=ri(3);return z}
+function simGame(ids,post){let box=ids.map(simBox);if(box[0].PTS===box[1].PTS){let z=box[rand()<.5?0:1];z.FGA++;z.FGM++;z.PTS+=2}let misses=box.reduce((n,z)=>n+z.FGA-z.FGM,0);for(let i=0;i<misses;i++)if(rand()<.75)box[rand()<.5?0:1].REB++;let k=+(box[1].PTS>box[0].PTS);ids.forEach((id,i)=>addBox(id,box[i],i===k,post));return {score:box.map(z=>z.PTS),k}}
+function impact(i,post,def=false){let r=league.roster[i],z=post?r.p:r.s,g=post?r.pg:r.w+r.l;if(!g)return 0;return def?(2*z.BLK+1.5*z.STL+.18*z.REB)/g:(z.PTS+.75*z.REB+1.5*(z.STL+z.BLK)-.6*z.TOV)/g+(post?r.pw:r.w)/g*6}
+function award(ids,post,def){return ids.slice().sort((a,b)=>impact(b,post,def)-impact(a,post,def))[0]}
+function simSeries(s){let v=simGame(s.ids,true);s.games.push(v.score);seriesGameResult(s,v.k,s.goal)}
+function makeRound(ids){ids.sort((a,b)=>league.seed.indexOf(a)-league.seed.indexOf(b));let pairs=ids.slice(0,ids.length/2).map((id,i)=>({...freshSeries(),ids:[id,ids.at(-1-i)],goal:ids.length===2?4:3,games:[]}));league.rounds.push(pairs)}
+function advanceBracket(){for(;;){let rr=league.rounds.at(-1),human=rr.find(s=>s.ids.includes(0)&&s.champ===null);for(let s of rr)if(s!==human){if(human){if(s.champ===null&&s.played<human.played)simSeries(s)}else while(s.champ===null)simSeries(s)}if(human)return;let winners=rr.map(s=>s.ids[s.champ]);if(winners.length===1){league.champ=winners[0];league.mvp=award([...new Set(league.rounds.at(-1)[0].ids)],true);league.phase='done';if(!league.champ)trophies.push({n:league.roster[0].n,date:localDay(new Date())});return}makeRound(winners)}}
+function startBracket(){if(league.phase!=='awards')return;league.phase='playoffs';makeRound(league.seed.slice());saveNow();tourHub('bracket')}
+function tourFinal(win){tourGame=null;let id=tourOpp(),post=league.phase==='playoffs',boxes=ledger.map((z,i)=>({...z,PTS:scores[i],MIN:Math.floor(liveSeconds/60)}));[0,id].forEach((v,i)=>addBox(v,boxes[i],win===i,post));if(!post){let n=league.log.length;league.log.push({id,score:scores.slice(),box:boxes});for(let ids of league.schedule[n].slice(1))simGame(ids,false);if(n<81&&league.roster[0].w>=40)league.floor=true;if(n===81){league.phase='awards';league.seed=seeds();league.awards=[award(ranks(),false),award(ranks(),false,true)]}}else{let s=tourPair();let a=s.ids[0]===0;s.games.push(a?scores.slice():scores.slice().reverse());seriesGameResult(s,a?win:1-win,s.goal);advanceBracket()}league.day++;menu();saveNow();tourHub(league.phase==='done'?'banner':league.phase==='awards'?'awards':post?'bracket':'home')}
+function tourPlay(){if(!league||!['season','playoffs'].includes(league.phase))return;outside={diff,customSecs,ruleIndex};start(!!tourGame,'tour')}
+function tourFromPause(){menu();tourHub('table')}
+const roundNames=['Opening round','Quarterfinals','Semifinals','Finals'];
+function tourHub(tab='home',metric='PTS'){const btn=(text,js,primary=false)=>`<button class="${primary?'primary':'secondary'}" onclick="${js}">${text}</button>`,backBtn=btn('Main menu','closeM()'),locked='<div class="ticket">HARD 🔒 &nbsp; / &nbsp; CUSTOM CLOCK · 6:00 🔒</div>';if(!league){modal('JUST BALL TOURNAMENT',`<div class="tourhero"><small>SEASON 01 / OPENING TIP</small><h3>November 20, 2026 · 9:00 PM</h3>16 entrants. 82 games. One champion.</div>${locked}<p>Play every game on your schedule. The other seven matchups finish on the same night. Four playoff rounds reseed the survivors.</p>${backBtn} ${btn('Enter the season','launchLeague()',true)}`);return}
+ let L=league,n=L.log.length,id=tourOpp(),r=L.roster[0],rr=L.rounds.length,table=(heads,rows)=>`<div class="tourtable"><table><thead><tr>${heads.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(z=>'<tr>'+z.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`,nav=['home','table','leaders','log','bracket',...(n===82?['awards']:[]),...(L.phase==='done'?['banner']:[])].map((x,i)=>btn(({home:'Hub',table:'Standings',leaders:'League leaders',log:'Game log',bracket:'Bracket',awards:'Awards',banner:'Final result'})[x],`tourHub('${x}')`,tab===x)).join(' '),content='';
+ if(tab==='home'){let s=tourPair();content=`<div class="tourhero"><small>${L.phase==='season'?'REGULAR SEASON · GAME '+(n+1)+' / 82':L.phase.toUpperCase()}</small><h3>${['season','playoffs'].includes(L.phase)?'Next: '+label(id):'Season complete'}</h3>${gameDate(L.day)}${s?' · Series '+s.w.join('–')+' (seed order)':''}</div>${locked}<p>Opening tip: November 20, 2026 · 9:00 PM<br>Your season: ${r.w} W / ${r.l} L · Titles on this cabinet: ${trophies.length}</p>${['season','playoffs'].includes(L.phase)?`<p>${scouts[id-1]||'League entrant · Hard'}</p>`+btn(tourGame?'Resume saved game':'Play next game','tourPlay()',true):L.phase==='awards'?btn('Awards ceremony',"tourHub('awards')",true):btn('View championship',"tourHub('banner')",true)}`}
+ if(tab==='table'){let seed=L.seed||seeds();content='<p>Rank by wins; ties by points scored, then entrant number. Earn 40 wins before game 82 to lock a top-nine seed.</p>'+table(['Rank','Entrant','W','L','Seed'],ranks().map((id,i)=>[i+1,label(id),L.roster[id].w,L.roster[id].l,seed.indexOf(id)+1]))}
+ if(tab==='leaders'){let opts={PTS:'Points / game',REB:'Rebounds / game',AST:'Assists / game',STL:'Steals / game',BLK:'Blocks / game',FG:'Field goal %',TH:'3-point %',FT:'Free throw %',TOV:'Turnovers / game',MIN:'Minutes / game',FGM:'FG makes / game',FGA:'FG attempts / game','3PM':'3PT makes / game','3PA':'3PT attempts / game',FTM:'FT makes / game',FTA:'FT attempts / game'},ratio={FG:['FGM','FGA'],TH:['3PM','3PA'],FT:['FTM','FTA']},val=r=>{let pair=ratio[metric],den=pair?r.s[pair[1]]:r.w+r.l;return den?(pair?100*r.s[pair[0]]:r.s[metric])/den:null};content=`<select aria-label="Leaderboard category" onchange="tourHub('leaders',this.value)">${Object.entries(opts).map(([k,v])=>`<option value="${k}" ${k===metric?'selected':''}>${v}</option>`).join('')}</select><p>Regular season only · Assists stay at zero in one-on-one play. A dash means no attempts or games.</p>`+table(['#','Entrant','GP',opts[metric]],ranks().sort((a,b)=>(val(L.roster[b])??-1)-(val(L.roster[a])??-1)).map((id,i)=>[i+1,label(id),L.roster[id].w+L.roster[id].l,val(L.roster[id])?.toFixed(1)??'—']))}
+ if(tab==='log')content=n?L.log.map((g,i)=>`<details><summary>G${i+1} · ${gameDate(i)} · ${g.score[0]>g.score[1]?'W':'L'} ${g.score.join('–')} vs ${label(g.id)}</summary>${table(['Entrant','PTS','REB','STL','BLK','FG','3PT','FT','TO'],g.box.map((z,j)=>[label(j?g.id:0),z.PTS,z.REB,z.STL,z.BLK,z.FGM+'/'+z.FGA,z['3PM']+'/'+z['3PA'],z.FTM+'/'+z.FTA,z.TOV]))}</details>`).reverse().join(''):'<p>No games completed yet.</p>';
+ if(tab==='bracket')content=rr?L.rounds.map((round,i)=>`<h3>${roundNames[i]} · Best of ${round[0].goal*2-1}</h3>`+round.map(s=>`<details><summary>#${L.seed.indexOf(s.ids[0])+1} ${label(s.ids[0])} <b>${s.w.join(' : ')}</b> #${L.seed.indexOf(s.ids[1])+1} ${label(s.ids[1])}</summary>${s.games.map((g,k)=>'G'+(k+1)+' · '+g.join('–')).join('<br>')||'Awaiting tip-off'}${s.champ!==null?'<p>Advances: '+label(s.ids[s.champ])+'</p>':''}</details>`).join('')).join('')+(L.phase==='playoffs'?btn(tourGame?'Resume playoff game':'Play series game','tourPlay()',true):''):'<p>Bracket opens after game 82 and the awards ceremony. All 16 entrants qualify. Highest seed faces the lowest survivor each round.</p>';
+ if(tab==='awards')content=`<div class="tourhero"><small>REGULAR SEASON HONORS</small><h3>MVP · ${label(L.awards[0])}</h3><p>Defensive Player · ${label(L.awards[1])}</p></div><p>MVP weighs scoring, boards, stops, turnovers and winning. Defense weighs blocks, steals and rebounds.</p>`+(L.phase==='awards'?btn('Open the playoffs','startBracket()',true):'');
+ if(tab==='banner')content=`<div class="tourhero trophy"><small>JUST BALL TOURNAMENT / CHAMPION</small><h3>★ ${label(L.champ)} ★</h3><p>Playoff MVP · ${label(L.mvp)}</p>${L.champ===0?'Your championship is engraved in this cabinet.':'Your completed season remains available in the tabs above.'}</div><p>Cabinet titles: ${trophies.length}</p>`+btn('Start another season',"tourHub('confirm')");
+ if(tab==='confirm')content='<p>Replace this completed campaign and its game log? Earned titles stay on this cabinet.</p>'+btn('Replace season','launchLeague()');
+ modal('JUST BALL TOURNAMENT',`<div class="officeGrid"><aside><div class="officeLogo">JB<span>/</span>26</div><small>FRONT OFFICE</small><div class="tournav">${nav}${btn('Association records','tourRecords()')}${backBtn}</div></aside><section><div class="officeTop"><b>SEASON CENTER</b><span>${gameDate(L.day)}</span></div><div class="metrics"><div>RECORD<strong>${r.w} – ${r.l}</strong></div><div>LEAGUE RANK<strong>#${ranks().indexOf(0)+1}</strong></div><div>COMPLETED<strong>${n} / 82</strong></div></div>${content}</section></div>`);$('panel').classList.add('book')}
+
+function seriesEnd(winner) {
+  const exhibition = series.champ !== null;
+  seriesGameResult(series,winner,4);
+  seriesGame = null;
+  autosaveSoon();
+  let more = series.played < 7 && series.champ !== 0;
+  modal(exhibition?'EXHIBITION FINAL':series.champ===0?'YOU BEAT THE GOAT!':series.champ===1?'AK-47 WINS THE SERIES':winner?'AK-47 TAKES GAME '+series.played:'YOU TAKE GAME '+series.played,`<p>Game ${series.played} · Final ${scores.join(' : ')}</p><p class="seriesline">SERIES · YOU ${series.w[0]} : ${series.w[1]} AK-47</p>${series.champ===1&&more?'<p>Restart at Game 1, or play the remaining exhibitions. The series result is locked.</p>':''}<div class="row" style="flex-wrap:wrap"><button class="secondary" onclick="menu()">Main menu</button>${more?`<button class="${series.champ===1?'secondary':'primary'}" onclick="menu();goatLobby()">${series.champ===1?'Play exhibition':'Next game'} ▶</button>`:''}${series.champ!==null?'<button class="primary" onclick="restartGoat()">Restart series ▶</button>':''}</div>`)
+
+}
+
+function restartGoat(){series=freshSeries();seriesGame=null;start(false,'goat');saveNow()}
+function legendAI(h) {
+  let p = P[1],
+    o = P[0];
+  if (owner !== 1) return ai(h);
+  aiT -= h;
+  if (!route) {
+    let d = p.x - hoops[0],
+      lay = d < 42 && fullyOpen(p, o),
+      deep = rand() < .57;
+    route = makeRoute(lay ? 'dunk' : deep ? 'deep' : 'elbow', hoops[0] + (lay ? 15 : deep ? between(298, 385) : between(133, 197)));
+    aiT = 0
+  }
+  if (aiT <= 0) {
+    aiT = .09;
+    let dx = route.x - p.x,
+      blocked = (o.x - p.x) * dx > 0 && Math.abs(o.x - p.x) < 58;
+    if(!route.launch&&avoidCharge(p,o,route.x)){route.x=p.x+between(32,56);route.reads=1;dx=route.x-p.x}
+    if (!route.launch && blocked && age - route.since > .28) {
+      if (!posClock.front) jump(1);
+      else if (!route.reads) {
+        route.x = clamp(p.x + between(45, 78), 120, 480);
+        route.reads = 1;
+        route.kind = 'stepback'
+      }
+    }
+    if (!p.dunk && !p.lay && p.charge < 0 && (Math.abs(dx) < 14 || posClock.shot < 1.4 || age - route.since > 5)) {
+      startWindup(p, route.kind);
+      if (p.charge >= 0) {
+        let win = windowFor(1);
+        aiAim = clamp(win.c + (rand() + rand() - 1) * (.043 + .018 * win.contest), .12, .94)
+      }
+    }
+    aiDir = clamp(dx / 29, -1, 1)
+  }
+  cpuShotDecision(p,o);
+  return p.charge >= 0 || p.dunk || p.lay ? 0 : aiDir * 1.06
+}
+// Fictional association chronology. Dates are fixed canon, never rerolled on load.
+const careerLabels={WINS:'Longest Win Streak',GAMES:'Most Games Played Ever',TRIP:'Most Triple-Doubles Ever',QUAD:'Most Quadruple-Doubles Ever'},careerKeys=Object.keys(careerLabels);
+const streakStarts={'AK-47':'1912-10-21','Glass Current':'1931-11-03','Copper Relay':'2012-10-31','Static Kite':'1949-11-12','Kiln-9':'1960-12-08'};
+Object.assign(HIST,{
+ WINS:[[470,'1919-01-13','AK-47'],[287,'1935-12-17','Glass Current'],[198,'2015-03-22','Copper Relay'],[141,'1951-12-29','Static Kite'],[99,'1962-03-09','Kiln-9']],
+ GAMES:[[1730,'1936-04-19','AK-47'],[1630,'1975-04-06','Kiln-9'],[1634,'2026-04-12','Coilrunner'],[1611,'1998-04-18','Bronze Dial'],[1560,'1988-04-23','Night Rivet']],
+ TRIP:[[911,'1936-03-28','AK-47'],[209,'1994-04-09','Polar Vector'],[201,'2017-03-16','Lumen Nine'],[181,'1972-03-24','Spindle-6'],[138,'1992-02-11','Voltage Kid'],[125,'2025-12-14','Coilrunner'],[107,'2009-04-12','Glass Gyro'],[90,'2023-11-26','Echo Hinge'],[82,'2019-01-17','Axle Bloom'],[78,'1973-03-07','Kiln-9'],[69,'2011-02-28','Cinder Loop']],
+ QUAD:[[1,'1974-10-18','Dusk Magnet'],[1,'1986-02-18','Crimson Pin'],[1,'1990-03-29','Kite Signal'],[1,'1994-02-17','Amber Switch'],...Array.from({length:6},()=>[null,null,'TBM'])]
+});
+function careerFinish(win) {
+  for (let i = 0; i < (mode ? 2 : 1); i++) {
+    const n = matchNames[i];
+    let e = career.find(x => x.n === n && x.seat === i);
+    if (!e) {
+      e = {
+        n,
+        seat: i,
+        g: 0,
+        w: 0,
+        b: 0
+      };
+      career.push(e)
+    }
+    const today=localDay(new Date());
+    if(i===win && !e.w)e.runStart=today;
+    if(i!==win && e.w && e.w===e.b){e.bestEnd=today;e.bestStart=e.runStart||e.bestStart;e.active=false}
+    e.g++;
+    e.w = i === win ? e.w + 1 : 0;
+    if (e.w > e.b) {
+      e.b=e.w;e.bestStart=e.runStart;e.bestEnd=null;e.active=true;
+      e.bestDate = localDay(new Date())
+    }
+    e.date = localDay(new Date())
+  }
+}
+
+function careerLeaders(k, archive) {
+  let rows = HIST[k].map(([v, date, name]) => ({
+    v,
+    date,
+    name
+  }));
+  if (archive || k === 'QUAD' || k === 'TRIP') return rows;
+  let pinned = k === 'GAMES' ? rows.splice(0, 2) : [];
+  return pinned.concat(rows.concat(career.map(e => ({
+    id:e.n,from:e.bestStart,active:e.active,
+    name:e.n,
+    date:k==='GAMES'?e.date:e.bestEnd||e.bestDate,
+    v: k === 'GAMES' ? e.g : e.b
+  })).filter(e => e.v > 0)).sort((a, b) => b.v - a.v).slice(0, 5 - pinned.length))
+}
+
+function showCareer(k) {
+  let rows = leaders(k, archiveOnly),
+    q = k === 'QUAD',
+    lines = ['22 PTS · 14 REB · 13 AST · 12 BLK', '20 PTS · 11 REB · 10 AST · 10 STL', '18 PTS · 16 REB · 10 AST · 11 BLK', '34 PTS · 10 REB · 10 AST · 10 BLK'];
+  const date=d=>d?fmtDate.format(new Date(d+'T12:00:00')):'—';
+  $('bookContent').innerHTML=`<table><caption class="mono" style="text-align:left;padding-top:12px">Career archive · ${careerLabels[k]}</caption><thead><tr><th>Slot</th><th>Callsign</th><th>Total</th><th>${q?'Game date':'As of'}</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id?'own':''}"><td>${i+1}</td><td>${safe(r.name)}${q&&i<4?'<br><small>'+lines[i]+'</small>':''}</td><td>${r.v??'—'}</td><td>${r.name==='TBM'?'Open slot':date(r.date)}${k==='WINS'?`<br><small>${r.active?'Active':'Ended'} · Started ${date(r.id?r.from:streakStarts[r.name])}</small>`:''}</td></tr>`).join('')}</tbody></table><p class="note">${q?'Four archived performances under cabinet callsigns. TBM = To Be Made.':k==='WINS'?'Each archive date is the end of the winning run. Active local runs show their latest win.':k==='GAMES'?'The first two slots are reserved for cabinet legends.':'Career totals and dates from the fictional association timeline.'}</p>`;
+  $('archiveSwitch').hidden = q || k === 'TRIP';
+  $('archiveSwitch').textContent = archiveOnly ? 'View cabinet leaderboard' : 'View original archive'
+}
+// Reset only this cabinet's keys. The delete transaction is queued after any
+// in-flight puts. Suppress unload backups until the clean page has loaded.
+let wiping = false;
+
+function confirmWipe() {
+  modal('RESET ALL DATA?', `<p>This permanently erases player names, settings, local records, saved matches and all campaigns and trophies from this browser. The original archive stays intact.</p><div class="row"><button class="secondary" onclick="settings()">Keep my data</button><button class="danger" onclick="wipeCabinet()">Yes, erase everything</button></div>`)
+}
+async function wipeCabinet() {
+  if (wiping) return;
+  wiping = true;
+  clearTimeout(saveTimer);
+  saveTimer = 0;
+  try {
+    if (db) await new Promise((ok, no) => {
+      let tx = db.transaction('saves', 'readwrite');
+      tx.objectStore('saves').delete('cabinet');
+      tx.oncomplete = ok;
+      tx.onabort = tx.onerror = no
+    });
+    try {
+      localStorage.removeItem(SAVE_KEY);
+      localStorage.removeItem(SAVE_KEY + '.probe')
+    } catch (e) {
+      if (e.name !== 'SecurityError') throw e
+    }
+    ready = false;
+    location.reload()
+  } catch {
+    wiping = false;
+    modal('RESET NOT COMPLETED', '<p>Storage could not be cleared. Close other cabinet tabs and try again.</p>' + back)
+  }
+}
+// Standard mapped pads: latch button edges (no synthetic key repeat). Release
+// owned commands on disconnect; steer menus with D-pad and activate with A.
+let padStates = new Map();
+
+function readPads() {
+  let devices;
+  try {
+    devices = Array.from(navigator.getGamepads?.() || []).filter(Boolean)
+  } catch {
+    return
+  }
+  let present = new Set();
+  devices.slice(0, 2).forEach((g, i) => {
+    present.add(g.index);
+    let prev = padStates.get(g.index) || {},
+      button = n => !!g.buttons[n]?.pressed,
+      now = {
+        l: button(14) || g.axes[0] < -.30,
+        r: button(15) || g.axes[0] > .30,
+        a: button(0),
+        x: button(2),
+        y: button(3),
+        up: button(12),
+        down: button(13),
+        start: button(9),
+        b: button(1),
+        seat: i
+      };
+    padStates.set(g.index, now);
+    const edge = k => now[k] && !prev[k];
+    if (edge('start')) {
+      if (state === 'play') pauseGame();
+      else if (state === 'paused') resume();
+      else if (state === 'home' && $('overlay').hidden) setup();
+      return
+    }
+    if (state === 'play') {
+      if (i && !mode) return;
+      let map = i ? ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'] : ['KeyA', 'KeyD', 'KeyW', 'KeyS'];
+      if(edge('b'))pumpFake(i);
+      ['l', 'r', 'a', 'x'].forEach((k, j) => {
+        if (now[k] !== !!prev[k]) input(map[j], now[k])
+      });
+      if (solo() && edge('y')) recall();
+      return
+    }
+    if (i) return;
+    let root = $('overlay').hidden ? document.querySelector('main') : $('panel'),
+      controls = [...root.querySelectorAll('button,input,select,summary')].filter(e => e.offsetWidth && !e.disabled),
+      at = controls.indexOf(document.activeElement);
+    if (edge('up') || edge('down')) controls[(at + (edge('up') ? -1 : 1) + controls.length) % controls.length]?.focus();
+    let item = controls[at];
+    if (item?.type === 'range' && (edge('l') || edge('r'))) {
+      if (edge('l')) item.stepDown();
+      else item.stepUp();
+      item.dispatchEvent(new Event('input', {
+        bubbles: true
+      }))
+    }
+    if (item?.tagName === 'SELECT' && (edge('l') || edge('r'))) {
+      item.selectedIndex = clamp(item.selectedIndex + (edge('l') ? -1 : 1), 0, item.options.length - 1);
+      item.dispatchEvent(new Event('change', {
+        bubbles: true
+      }))
+    }
+    if (edge('a'))(item || controls[0])?.click();
+    if (edge('b')) {
+      if (state === 'paused') resume();
+      else if (state === 'home') closeM()
+    }
+  });
+  for (let [id, p] of padStates)
+    if (!present.has(id)) {
+      padStates.delete(id);
+      if (state === 'play') pauseGame()
+    }
+}
+
+loadCabinet();
+</script></html>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5deb2072eddefa6',t:'MTc5NTI1MzYzMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5deb2072eddefa6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
