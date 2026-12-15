@@ -3,114 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#101114">
 <title>NoBlocks Games</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font:15px Arial,Helvetica,sans-serif;min-height:100vh}
-main{max-width:1180px;margin:auto;padding:28px 24px 50px}
-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #252525;padding-bottom:18px}
-h1{font-size:22px;font-weight:600;margin:0;letter-spacing:.1px}
-header span{color:#999;font-size:13px}
-.info{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#292929;border:1px solid #292929;margin:22px 0 34px}
-.info div{background:#080808;padding:15px 16px;min-width:0}
-.label{font-size:11px;color:#999;text-transform:uppercase;letter-spacing:.7px}
-.value{font-size:17px;margin-top:7px;overflow-wrap:anywhere}
-h2{font-size:19px;font-weight:600;margin:0 0 15px}
-.controls{display:flex;gap:10px;margin-bottom:18px}
-input{background:#090909;border:1px solid #333;color:#fff;padding:12px 13px;font:inherit;outline:none;width:100%;max-width:460px}
-input:focus{border-color:#777}
-button{background:#111;border:1px solid #383838;color:#fff;padding:10px 14px;font:inherit;cursor:pointer}
-button:hover{background:#222}
-#filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
-#filters button{font-size:12px;padding:7px 11px;color:#ccc}
-#filters button.active{background:#fff;color:#000;border-color:#fff}
-#games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#292929;border:1px solid #292929}
-.game{background:#080808;padding:14px;min-width:0}
-.game-title{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
-.game-category{font-size:11px;color:#999}
-.game-actions{display:flex;gap:7px;margin-top:13px}
-.game-actions button{font-size:12px;padding:7px 10px}
-.empty{grid-column:1/-1;background:#080808;padding:28px;color:#aaa;text-align:center}
-footer{border-top:1px solid #252525;margin-top:38px;padding-top:14px;color:#777;font-size:12px}
-.player{display:none;position:fixed;inset:0;background:#000;z-index:5;padding:12px;flex-direction:column}
-.player.open{display:flex}
-.playerbar{display:flex;justify-content:space-between;align-items:center;padding:4px 0 12px;gap:10px}
-#framewrap{flex:1;min-height:0;border:1px solid #333}
-iframe{width:100%;height:100%;border:0;background:#000}
-@media(max-width:800px){#games{grid-template-columns:repeat(3,minmax(0,1fr))}.info{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){main{padding:18px 12px 35px}#games{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{flex-direction:column}input{max-width:none}header{align-items:flex-start;gap:10px;flex-direction:column}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur"></feGaussianBlur><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 25 -10" result="goo"></feColorMatrix><feBlend in="SourceGraphic" in2="goo"></feBlend></filter></defs></svg>
+<div class="cursor-container" id="cursor-container"></div>
+<div class="shell">
+<header class="topbar">
+<a class="brand" href="#" aria-label="NoBlocks Games home"><span class="brand-mark">N</span><span>NoBlocks</span></a>
+<div class="live-clock" id="live-clock"></div>
+</header>
+<nav class="tab-bar" aria-label="Main navigation">
+<button class="tab-item active" data-page="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></button>
+<button class="tab-item" data-page="search" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+<button class="tab-item" data-page="favorites" aria-label="Favorites" title="Favorites"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button>
+<button class="tab-item" data-page="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></button>
+<div class="indicator"></div>
+</nav>
 <main>
-<header><h1>NoBlocks Games</h1><span>HTML Games</span></header>
-<section class="info">
-<div><div class="label">Date</div><div class="value" id="date">—</div></div>
-<div><div class="label">Time</div><div class="value" id="time">—</div></div>
-<div><div class="label">Device</div><div class="value" id="device">—</div></div>
-<div><div class="label">Site playtime</div><div class="value" id="playtime">0m</div></div>
+<section class="page active" id="page-home">
+<div class="hero">
+<div class="hero-copy"><div class="eyebrow">NO BLOCKS · GAME LIBRARY</div><h1>Pick a game.<br>Get playing.</h1><p>Browse the library and jump straight into a game.</p></div>
+<button class="hero-button" data-go="games">Browse games <span aria-hidden="true">↗</span></button>
+</div>
+<div class="section-head"><div><h2>Browse games</h2><p id="home-count">Loading the library...</p></div><button class="text-button" data-go="games">View all games →</button></div>
+<div class="category-row" id="home-categories"><button class="active" data-filter="all">All games</button></div>
+<section class="game-grid" id="home-grid"><div class="empty"><strong>Loading games</strong>Getting the game library ready.</div></section>
 </section>
-<h2>Games</h2>
-<div class="controls"><input id="search" type="search" placeholder="Search games"><button id="favorites">Favorites</button></div>
-<div id="filters"><button class="active" data-filter="all">All</button></div>
-<section id="games"><div class="empty">Loading games…</div></section>
-<footer>NoBlocks Games · Ctrlboi1</footer>
+<section class="page" id="page-games">
+<h1 class="page-title">All games</h1><p class="page-subtitle" id="games-count">Browse the full library.</p>
+<div class="category-row" id="filters"><button class="active" data-filter="all">All games</button></div>
+<section class="game-grid" id="games-grid"><div class="empty"><strong>Loading games</strong>Getting the game library ready.</div></section>
+</section>
+<section class="page" id="page-search">
+<h1 class="page-title">Search games</h1><p class="page-subtitle" id="search-count">Find games by name or category.</p>
+<div class="search-wrap"><input id="search" type="search" placeholder="Search games..." autocomplete="off" aria-label="Search games"></div>
+<section class="game-grid" id="search-grid"><div class="empty"><strong>Start typing</strong>Results appear as you search the library.</div></section>
+</section>
+<section class="page" id="page-favorites">
+<h1 class="page-title">Your favorites</h1><p class="page-subtitle">Games you've saved for later.</p>
+<section class="game-grid" id="favorites-grid"><div class="empty"><strong>No favorites yet</strong>Tap the star on a game to save it here.</div></section>
+</section>
+<section class="page" id="page-settings">
+<h1 class="page-title">Settings</h1><p class="page-subtitle">A few details about this site.</p>
+<div class="settings-list">
+<div class="setting"><div><strong>Local favorites</strong><span>Your saved games stay in this browser.</span></div><div class="setting-value">Enabled</div></div>
+<div class="setting"><div><strong>Site playtime</strong><span>Time spent with this page open.</span></div><div class="setting-value" id="setting-playtime">0m</div></div>
+<div class="setting"><div><strong>Current device</strong><span id="setting-device">Detecting device</span></div><div class="setting-value" id="setting-screen"></div></div>
+<div class="setting"><div><strong>Local time</strong><span id="setting-date">—</span></div></div>
+</div>
+</section>
 </main>
-<div class="player" id="player">
-<div class="playerbar"><span id="playing">Game</span><div><button id="fullscreen">Fullscreen</button> <button id="close">Close</button></div></div>
+<footer><span>NoBlocks Games</span><span id="footer-total">Game library</span></footer>
+</div>
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Game player">
+<div class="playerbar"><div class="player-title" id="playing">Game</div><div class="player-controls"><button id="fullscreen">Fullscreen</button><button class="primary" id="close">Close game ✕</button></div></div>
 <div id="framewrap"><iframe id="gameframe" title="Game" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe></div>
 </div>
-<script>
-(()=>{
-const OWNER="Ctrlboi1",REPO="noblocks-games",BRANCH="main";
-const $=id=>document.getElementById(id);
-const key="noblocks_simple_";
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(key+k))??d}catch{return d}};
-const set=(k,v)=>{try{localStorage.setItem(key+k,JSON.stringify(v))}catch{}};
-let games=[],category="all",onlyFav=false,seconds=get("seconds",0),last=Date.now();
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function update(){
- const d=new Date();
- $("date").textContent=new Intl.DateTimeFormat(undefined,{year:"numeric",month:"short",day:"numeric",weekday:"short"}).format(d);
- $("time").textContent=new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit",second:"2-digit"}).format(d);
- let ua=navigator.userAgent,os=/CrOS/.test(ua)?"ChromeOS":/Windows/.test(ua)?"Windows":/Mac OS/.test(ua)?"macOS":/Android/.test(ua)?"Android":/iPhone|iPad/.test(ua)?"iOS":/Linux/.test(ua)?"Linux":"Unknown";
- $("device").textContent=os+" · "+screen.width+"×"+screen.height;
- let now=Date.now(),delta=Math.max(0,Math.min(3,Math.floor((now-last)/1000)));last=now;
- if(!document.hidden){seconds+=delta;set("seconds",seconds)}
- let h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60);
- $("playtime").textContent=h?h+"h "+m+"m":m+"m";
-}
-function name(path){return (path.split("/").pop().replace(/\.html?$/i,"").replace(/[_-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase()))||"Game"}
-function render(){
- let q=$("search").value.toLowerCase().trim(),fav=get("favorites",[]);
- let list=games.filter(g=>(category==="all"||g.category===category)&&(!onlyFav||fav.includes(g.path))&&(!q||(g.title+" "+g.category+" "+g.path).toLowerCase().includes(q)));
- if(!list.length){$("games").innerHTML='<div class="empty">No games found.</div>';return}
- $("games").innerHTML=list.map(g=>`<article class="game"><div class="game-title" title="${esc(g.title)}">${esc(g.title)}</div><div class="game-category">${esc(g.category)}</div><div class="game-actions"><button data-play="${esc(g.path)}">Play</button><button data-fav="${esc(g.path)}">${fav.includes(g.path)?"★":"☆"}</button></div></article>`).join("");
- document.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>play(b.dataset.play));
- document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{let a=get("favorites",[]);a=a.includes(b.dataset.fav)?a.filter(x=>x!==b.dataset.fav):[...a,b.dataset.fav];set("favorites",a);render()});
-}
-function play(path){let g=games.find(x=>x.path===path);$("playing").textContent=g.title;$("gameframe").src="./"+path.split("/").map(encodeURIComponent).join("/");$("player").classList.add("open")}
-function close(){ $("player").classList.remove("open");$("gameframe").src="about:blank" }
-async function load(){
- try{
-  let r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`,{headers:{Accept:"application/vnd.github+json"}});
-  if(!r.ok)throw Error("GitHub couldn't load the repository (HTTP "+r.status+").");
-  let data=await r.json();if(data.truncated)throw Error("The repository listing is too large for this automatic catalog.");
-  games=(data.tree||[]).filter(x=>x.type==="blob"&&/\.html?$/i.test(x.path)&&!/(^|\/)(index|readme|license|404)\.html?$/i.test(x.path)).map(x=>({path:x.path,title:name(x.path),category:x.path.includes("/")?x.path.split("/")[0]:"Other"})).sort((a,b)=>a.title.localeCompare(b.title));
-  if(!games.length)throw Error("No HTML files found in the repository.");
-  let cats=[...new Set(games.map(g=>g.category))].sort();
-  $("filters").innerHTML='<button class="active" data-filter="all">All</button>'+cats.map(c=>`<button data-filter="${esc(c)}">${esc(c)}</button>`).join("");
-  document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{category=b.dataset.filter;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("active",x===b));render()});
-  render();
- }catch(e){$("games").innerHTML='<div class="empty">'+esc(e.message)+' Check that the repository is public, named noblocks-games, and uses main.</div>'}
-}
-$("search").addEventListener("input",render);
-$("favorites").onclick=()=>{onlyFav=!onlyFav;$("favorites").textContent=onlyFav?"Show all":"Favorites";render()};
-$("close").onclick=close;
-$("fullscreen").onclick=()=>{if($("gameframe").requestFullscreen)$("gameframe").requestFullscreen()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-update();setInterval(update,1000);load();
-})();
-</script>
-</body>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="game.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a531319bdcbe3a',t:'MTc5NzMzNTAyMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a531319bdcbe3a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
